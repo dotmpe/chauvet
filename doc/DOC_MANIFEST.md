@@ -1,1 +1,5 @@
+- [Chauvet project conventions](CONVENTIONS.md)
+- [Chauvet rgb.txt file format conventions](RGBTXT_CONVENTIONS.md)
 - [Chauvet theme project history](CHAUVET_HISTORY.md)
+- [Palette manifest](PALETTE_MANIFEST.md)
+- [Xorg rgb.txt notes](XORG_RGBTXT.md)
