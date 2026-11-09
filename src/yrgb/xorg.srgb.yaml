@@ -1,0 +1,34 @@
+colors:
+  common_rgb:
+    Black: 000000
+    White: FFFFFF
+  common_rgb_1_full:
+    Blue1: 0000FF
+    Cyan1: 00FFFF
+    Green1: 00FF00
+    Magenta1: FF00FF	
+    Red1: FF0000
+    Yellow1: FFFF00
+  common_rgb_2:
+    Blue2: 0000EE
+    Cyan2: 00EEEE
+    Green2: 00EE00
+    Magenta2: EE00EE
+    Red2: EE0000
+    Yellow2: EEEE00
+  common_rgb_3:
+    Blue3: 0000CD
+    Cyan3: 00CDCD
+    Green3: 00CD00
+    Magenta3: CD00CD
+    Red3: CD0000
+    Yellow3: CDCD00
+  common_rgb_4:
+    Blue4: 00008B
+    Cyan4: 008B8B
+    Green4: 008B00
+    Magenta4: 8B008B
+    Red4: 8B0000
+    Yellow4: 8B8B00
+  common_blue:
+    NavyBlue: 000080

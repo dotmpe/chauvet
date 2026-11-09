@@ -1,4 +1,7 @@
-.local
+.local/cache
+.local/user
+.local/build
+.local/*venv
 .chauvet
 .redo
 __pycache__

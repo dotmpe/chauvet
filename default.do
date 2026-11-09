@@ -80,42 +80,6 @@ default_do_main() {
       redo-ifchange @env:a:chauvet_dist_target "${chauvet_dist_target[@]:?}"
     ;;
 
-( @dist:themex:* )
-      : "${1##*:}"
-      declare name="${_%.rgb.tsv}" chauvet_dist_themex_recipe_target
-
-      xredo_expand_printf_arr chauvet_dist_themex_recipe_target{_printf,} "$name" &&
-      if [[ ! ${chauvet_dist_themex_recipe_target[*]:+set} ]]; then
-        :failerr "No target group configured for recipe ${1@Q}"
-        return
-      fi &&
-      redo-ifchange "@env:a:chauvet_dist_themex_recipe_target_printf" \
-            "${chauvet_dist_themex_recipe_target[@]}"
-    ;;
-
-( @rgb16bit )
-      redo-ifchange @env:a:chauvet_rgb16bit_target "${chauvet_rgb16bit_target[@]:?}"
-    ;;
-
-( @rgb16bit:* )
-: about 'Default pattern recipe group for 16bit RGB palette, build all artefacts'
-      : "${1##*:}"
-      declare name="${_%.rgb.tsv}" chauvet_rgb16bit_recipe_target
-
-      xredo_expand_printf_arr chauvet_rgb16bit_recipe_target{_printf,} "$name" &&
-      if [[ ! ${chauvet_rgb16bit_recipe_target[*]:+set} ]]; then
-        :failerr "No target group configured for recipe ${1@Q}"
-        return
-      fi &&
-      redo-ifchange "@env:a:chauvet_rgb16bit_recipe_target_printf" \
-            "${chauvet_rgb16bit_recipe_target[@]}"
-    ;;
-
-( @rgbtxt::all:* )
-      : "${1##*:}"
-      TODO
-    ;;
-
   * )
       >&2 echo "! do,chauvet: Unknown target: ${1@Q}"
       exit "${_E_nsa:-68}"

@@ -1,0 +1,92 @@
+---
+profile: srgb-hex-names
+description:
+  The default color set for the i3 window manager.
+  See also https://thomashunter.name/i3-configurator/
+
+colors:
+  i3wm_default:
+    0:  4c7899 Stormy blue       Hexcolor:Zenith                 ~Pantone_5405 Pidgeon_Blue
+    1:  285577 Ugly blue         Hexcolor:3am_in_Shibuya         ~Pantone_2955 Dark_blue_cyan Violet_blue
+    2:  2e9ef4 Azure             Hexcolor:Fresh_Blue_of_Bel_Air  ~Pantone_3005
+    3:  5f676a Gunmetal          Hexcolor:Batman                 ~Pantone_424  Blue_grey
+    4:  484e50 Charcoal grey     Hexcolor:Cover_of_Night         ~Pantone_10   Graphite_grey
+    5:  333333 Dark grey         Hexcolor:Carbon                 ~Pantone_11   Black_grey
+    6:  222222 Dark grey         Hexcolor:Lead                   ~Pantone_7    Traffic_black
+    7:  888888 Medium grey       Hexcolor:Argent                 ~Pantone_7    Pearl_light_grey
+    8:  292d2e Dark grey         Hexcolor:Graphite_Black         ~Pantone_11   Graphite_black
+    9:  2f343a Charcoal grey     Hexcolor:Ebony                  ~Pantone_11   Black_grey
+    10: 900000 Blood red         Hexcolor:Roasted_Pepper         ~Pantone_188   ~Ral_3002 Carmine_red
+    11: 0c0c0c Black             Hexcolor:Black_Wash             ~Pantone_433   ~Ral_9005 Jet_black
+    12: 666666 Charcoal grey     Hexcolor:Volcanic_Rock          ~Pantone_424   ~Ral_7005 Mouse_grey
+    13: d92424 Scarlet           Hexcolor:Chicken_Comb           ~Pantone_471_2X ~RAL_3028 Pure_red
+    14: 470909 Deep brown        Hexcolor:English_Breakfast      ~Pantone_4695   ~RAL_3005 Wine_red
+    15: ffc100 Marigold          Hexcolor:Marigold               ~Pantone_123    ~RAL_1021 Colza_yellow
+    16: ffa800 Yellowish orange  Hexcolor:Cheese                 ~Pantone_810    ~RAL_1003 Signal_yellow
+    17: ab7100 Caramel           Hexcolor:Cookie_Dough           ~Pantone_1255   ~RAL_1027 Curry
+    18: 002b36 Dark blue grey    Hexcolor:Nordic_Noir            ~Pantone_547    ~RAL_5020 Ocean_blue
+    19: 2aa198 Blue/green        Hexcolor:Lagoon                 ~Pantone_634    ~RAL_5018 Turquoise_blue
+    20: ffffff fground
+    21: 000000 bground
+
+maps:
+  i3wm_client: # class         border bground text indicator child_border
+    client_focused:            "#{0} #{1} #{20} #{2} #{1}"
+    client_focused_inactive:   "#{5} #{3} #{20} #{4} #{3}"
+    client_unfocused:          "#{5} #{6} #{7} #{8} #{6}"
+    client_urgent:             "#{9} #{10} #{20} #{10} #{10}"
+    client_placeholder:        "#{21} #{11} #{20} #{21} #{11}"
+    client_background:         "#{20}"
+
+  i3wm_bar:
+    bar_background: "#$bground"
+    bar_separator:  "#$i3wm_default12"
+    bar_statusline: "#$fground"
+
+    active_workspace:   "#$i3wm_default5 #$i3wm_default6 #$fground"
+    binding_mode:       "#$i3wm_default9 #$i3wm_default10 #$fground"
+    focused_workspace:  "#$i3wm_default0 #$i3wm_default1 #$fground"
+    inactive_workspace: "#$i3wm_default5 #$i3wm_default6 #$i3wm_default7"
+    urgent_workspace:   "#$i3wm_default9 #$i3wm_default10 #$fground"
+
+  i3wm_nagbar:
+    custom_text_default: "#$i3wm_default18"
+    custom_bground_default: "#$i3wm_default20"
+    custom_border_default: "#$i3wm_default17"
+    custom_border_bottom_default: "#$i3wm_default17"
+    custom_button_bground_default: "#$i3wm_default19"
+
+    error_text: "#$fground"
+    error_border: "#$i3wm_default13"
+    error_border_bottom: "#$i3wm_default14"
+
+    warning_text: "#$fground"
+    warning_bground: "#$i3wm_default16"
+    warning_border: "#$i3wm_default17"
+    warning_border_bottom: "#$i3wm_default17"
+    warning_button_bground: "#$i3wm_default15"
+
+  i3status:
+    good:     "#$Green"
+    bad:      "#$Red"
+    degraded: "#$Yellow"
+
+  i3blocks:
+    normal: "#$i3wm_default11"
+    dimmed: "#$i3wm_default4"
+    #in: "#$i3wm_default"
+    #out: "#$i3wm_default"
+    #active: "#$i3wm_default"
+
+  dmenu:
+    normal_text: "#$i3wm_default11"
+    normal_bground: "#$i3wm_default6"
+    selected_text: "#$fground"
+    selected_bground: "#$i3wm_default0"
+
+  dunst:
+  lemonbar:
+
+  stats:
+  xosview:
+  xresources:

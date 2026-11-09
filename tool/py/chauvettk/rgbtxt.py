@@ -3,7 +3,7 @@ import sys
 
 
 CHAUVET_RGBTXT_COLS = [
-    'rgb_16bit', 'x11_name', 'rgb_hex', 'xterm', 'urwid', 'tags'
+    'rgb_24bit', 'x11_name', 'rgb_hex', 'xterm', 'urwid', 'tags'
 ]
 
 
@@ -55,15 +55,15 @@ def read_rgbtxt_tsv_dict_fl(datain):
     reader = csv.DictReader(datain, fieldnames=CHAUVET_RGBTXT_COLS,
                             delimiter='\t', skipinitialspace=True)
     for row in reader:
-        if len(row['rgb_16bit']) and row['rgb_16bit'][0] in lcc:
+        if len(row['rgb_24bit']) and row['rgb_24bit'][0] in lcc:
             continue
-        rgb_spec = row['rgb_16bit']
+        rgb_spec = row['rgb_24bit']
         if rgb_spec[0] == '-':
-            row['rgb_16bit'] = None
+            row['rgb_24bit'] = None
         else:
             rgb_spec = wsc_rex.sub(' ', rgb_spec.strip())
             try:
-                row['rgb_16bit'] = tuple(map(int, rgb_spec.split(' ')))
+                row['rgb_24bit'] = tuple(map(int, rgb_spec.split(' ')))
             except ValueError as e:
                 raise e
         palette.append(row)

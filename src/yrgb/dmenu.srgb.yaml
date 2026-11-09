@@ -1,0 +1,16 @@
+---
+colors:
+  dmenu_default:
+    0. bbbbbb Hexcolor__Dust_to_Dust    ~Pantone_4 Telegrey_4
+    1. 222222 Hexcolor__Lead            ~Pantone_7 Traffic_black
+    2. eeeeee Hexcolor__Mercury         Signal_white
+    3. 005577 Hexcolor__Night_Kite      ~Pantone_302 Capri_blue
+
+map:
+  dmenu:
+    normal_text: "#$dmenu_default0"
+    normal_bground: "#$dmenu_default1"
+    selected_text: "#$dmenu_default2"
+    selected_bground: "#$dmenu_default3"
+
+# bindsym $mod+d exec "dmenu_run -nf '#bbbbbb' -nb '#$i3wm_default6' -sb '#005577' -sf '#eeeeee' -fn 'monospace-10' -p 'dmenu prompt &gt;'"

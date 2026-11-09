@@ -2,3 +2,17 @@
 
   Start working on a more structured approach to track feature and environment as orthogonal trees with histories (ie. branches), and specific editions and versions (tags).
   This starts with tracking TODO and making cross-project indices.
+
+(Z) 2026-10-14 - NOTE: sass is a reduced-syntax, smarter cascading stylesheet (CSS) format. \
+
+  It is a tempting source format because it applies properties to groups easily,
+  and has some concepts of different *tag* groups (by Id, by class, pseudo class, attribute).
+  Too much to go into, SASS has functions, mixins, and all that asides of variables.
+
+  Its real conceptual parent is SCSS, which is a proper CSS superset language;
+  and SASS is a reduced syntax (indented) variant. But that also requires a 
+  complex processor. 
+
+(E) 2026-10-14 - TODO: make common_env.bash an auto-updated copy, I don't want anything else @dev
+(F) 2026-10-14 - TODO: move Jupyter notebooks to their own submodule repo @dev
+(E) 2026-11-09 - TODO: clean up requirements; added pyproject.toml @project

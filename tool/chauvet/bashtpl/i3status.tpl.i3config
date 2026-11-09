@@ -1,0 +1,12 @@
+general {
+  output_format = "i3bar"
+
+	colors = true
+
+  color_good = "$color__good" 
+  color_degraded = "$color__degraded" 
+  color_bad = "$color__bad" 
+  color_separator = "$color__separator" 
+
+  markup = pango
+}

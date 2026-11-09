@@ -1,0 +1,17 @@
+---
+colors:
+  Boron_dark:
+    Boron2: "#4BBC97"
+    Boron8: "#346078"
+
+  Boron_names_dark:
+    bunsenlabs_green: 4FD5A9
+    bunsenlabs_orange: D5884F
+    bunsenlabs_darkblue: Boron8
+
+tag:
+  good: Boron2
+  bad: Boron1
+  degraded: Boron3
+  secondary: Boron8
+  separator: Boron6

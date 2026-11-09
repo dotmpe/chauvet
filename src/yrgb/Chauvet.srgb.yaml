@@ -1,0 +1,55 @@
+---
+colors:
+  chauvet256:
+    Orange1: ff8700 
+    Orange2: d78700 Chicken_Masala
+    Orange3: d75f00 
+
+    chauvet_green: 87af00 X11_Yellow4 Gameboy_Screen Bright Apple Green
+    chauvet_red: ef2929 Tango_ScarletRed_Light Ottoman_Red
+
+    chauvet_blue_light: 87afff X11_SkyBlue2 Fennel_flower
+    chauvet_blue_medium: 8787ff X11_LightSlateBlue Periwinkle
+    chauvet_blue_dark: 8787af X11_LightSlateGray Magic_carpet
+
+    Greyscale23_45pct: 6c6c6c
+    Tango_Aluminium_Dark2: 555753
+    Grayscale23_Grey7: 121212
+    Grayscale23_Grey11: 1c1c1c
+    X11_Grey67: ababab
+
+Cornsilk1	FFF8DC Pale beige
+
+Gold1	FFD700 Bold warm yellow
+DarkOrange3	AF5F00 
+LightGoldenrod2	EEDC82 
+
+SkyBlue2	87AFFF 
+LightSlateBlue	8787FF Blue-saturated purple
+LightSlateGray	8787AF Blue-green tinted medium grey
+
+DarkOliveGreen3	87AF5F 
+Wheat4	87875F 
+
+Yellow4	87AF00 Warm green
+Yellow3	D7D700 
+Khaki3	D7D75F 
+
+Red3	D70000 
+OrangeRed1	FF5F00 
+
+tag:
+  good: chauvet_yellow_green
+  bad: chauvet_bad
+  degraded: Orange3
+
+  bar_background: Grayscale23_Grey7
+  background_panel: Back_In_Black
+  separator_dark: Greyscale23_45pct
+  separator_light: Tango_Aluminium_Dark2
+  statusline_normal: Hexcolor__Happy_Hippo
+  span_text: Tango_Aluminium_Dark2
+
+  i3_status_workspace_inactive_text: Grey46
+  statusline_active: Grey46
+
