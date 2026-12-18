@@ -1,7 +1,7 @@
 # Chauvet theme project history
 
 [2022-02-19] Started an earthy/mossy theme but with some bold (yellow and blue)
-for accents.
+for accents. 
 
 Inspired by the muted color selection of Vim themes such as desert but combined
 with bold accents like Mustang's green (that comes with Powerline

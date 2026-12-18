@@ -38,7 +38,7 @@ num2_attr = dict(font_size='12', font_family=num_font, opacity="0.2")
 title_attr = dict(font_size='18', font_family=name_font)
 
 numcols = os.getenv('COLS', 'rgbhex').split(',')
-draw_16bit_col = '16bit' in numcols
+draw_rgbdec_col = 'rgbdec' in numcols
 draw_rgbhex_col = 'rgbhex' in numcols
 draw_hls_col = 'hls' in numcols
 draw_lab_col = 'lab' in numcols
@@ -54,7 +54,7 @@ datain = sys.stdin
 palette = read_rgbtxt_tsv_dict_fl(datain)
 blank_swatches = 0
 for swatch in palette:
-    if swatch['rgb_16bit'] is None:
+    if swatch['rgb_24bit'] is None:
         blank_swatches += 1
 count = len(palette) - blank_swatches
 label = os.getenv('LABEL', None)
@@ -77,8 +77,8 @@ for color in palette:
     x = padd + (col * swatch_size)
     y = padd + title_h + (row * row_height)
 
-    if color['rgb_16bit']:
-        rgb = rgb_norm(color['rgb_16bit'])
+    if color['rgb_24bit']:
+        rgb = rgb_norm(color['rgb_24bit'])
         hls = rgb_to_hls(*rgb)
         lab = rgb_to_lab(rgb)
 
@@ -106,12 +106,12 @@ for color in palette:
         x += num_padding
         y += num_padding + pt14_h
 
-        if draw_16bit_col:
-            dwg.add(dwg.text(f"{color['rgb_16bit'][0]}", insert=(x, y), **num1_attr))
+        if draw_rgbdec_col:
+            dwg.add(dwg.text(f"{color['rgb_rgbdec'][0]}", insert=(x, y), **num1_attr))
             y += pt14_h + num_padding
-            dwg.add(dwg.text(f"{color['rgb_16bit'][1]}", insert=(x, y), **num1_attr))
+            dwg.add(dwg.text(f"{color['rgb_rgbdec'][1]}", insert=(x, y), **num1_attr))
             y += pt14_h + num_padding
-            dwg.add(dwg.text(f"{color['rgb_16bit'][2]}", insert=(x, y), **num1_attr))
+            dwg.add(dwg.text(f"{color['rgb_rgbdec'][2]}", insert=(x, y), **num1_attr))
             y -= 2*(pt14_h + num_padding)
             x += num_col_w
 

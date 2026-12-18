@@ -14,27 +14,26 @@ chauvet_all_target=(
   @check
 )
 chauvet_build_target=(
-  @rgb16bit
+  @data
+)
+chauvet_data_target_printf=(
+  "@data:rgbtab:%s"
 )
 chauvet_dist_target=(
-  @rgbtxt:{chart,vars:{float{,:scad},16bit:py,hex}}:BunsenLabs-boron
-  @rgbtxt:{chart,vars:{float{,:scad},16bit:py,hex}}:BunsenLabs-boron-byhex # Ordered by brightness
-  @rgbtxt:{chart,vars:{float{,:scad},16bit:py,hex}}:Chauvet
-  @rgbtxt:{chart,vars:{float{,:scad},16bit:py,hex}}:Chauvet-hsl
-  @rgbtxt:{chart,vars:{float{,:scad},16bit:py,hex}}:Grayscale23
-  @rgbtxt:{chart,vars:{float{,:scad},16bit:py,hex}}:Nord
-  @rgbtxt:{chart,vars:{float{,:scad},16bit:py,hex}}:Solarized
-  @rgbtxt:{chart,vars:{float{,:scad},16bit:py,hex}}:Tango
-  @rgbtxt:{chart,vars:{float{,:scad},16bit:py,hex}}:Tango16dark
-  @rgbtxt:{chart,vars:{float{,:scad},16bit:py,hex}}:Xorg
-  @rgbtxt:{chart,vars:{float{,:scad},16bit:py,hex}}:Xterm16
+  #@rgbtxt:{chart,vars:{float{,:scad},24bit:py,hex}}:BunsenLabs-boron
+  #@rgbtxt:{chart,vars:{float{,:scad},24bit:py,hex}}:BunsenLabs-boron-byhex # Ordered by brightness
+  #@rgbtxt:{chart,vars:{float{,:scad},24bit:py,hex}}:Chauvet
+  #@rgbtxt:{chart,vars:{float{,:scad},24bit:py,hex}}:Chauvet-hsl
+  #@rgbtxt:{chart,vars:{float{,:scad},24bit:py,hex}}:Grayscale23
+  #@rgbtxt:{chart,vars:{float{,:scad},24bit:py,hex}}:Nord
+  #@rgbtxt:{chart,vars:{float{,:scad},24bit:py,hex}}:Solarized
+  #@rgbtxt:{chart,vars:{float{,:scad},24bit:py,hex}}:Tango
+  #@rgbtxt:{chart,vars:{float{,:scad},24bit:py,hex}}:Tango16dark
+  #@rgbtxt:{chart,vars:{float{,:scad},24bit:py,hex}}:Xorg
+  #@rgbtxt:{chart,vars:{float{,:scad},24bit:py,hex}}:Xterm16
   @palettes
 )
-
-chauvet_dist_themex_recipe_target_printf=(
-)
-
-chauvet_rgb16bit_recipe_target_printf=(
+chauvet_rgbtab_recipe_target_printf=(
   "@rgbtxt:data:%s"
   "@rgbtxt:update:%s"
   "@rgbtxt:diff:%s"
@@ -47,18 +46,20 @@ chauvet_rgb16bit_recipe_target_printf=(
 
   #"@sass:themex:%s"
 )
+chauvet_rgbtab_target=(
+  @rgbtab:BunsenLabs-boron
+  @rgbtab:Chauvet
+  @rgbtab:Chauvet-hsl
+  @rgbtab:Grayscale23
+  @rgbtab:Nord
+  @rgbtab:Solarized
+  @rgbtab:Tango
+  @rgbtab:Tango16dark
+  @rgbtab:Xorg
+  @rgbtab:Xterm16
+)
 
-chauvet_rgb16bit_target=(
-  @rgb16bit:BunsenLabs-boron
-  @rgb16bit:Chauvet
-  @rgb16bit:Chauvet-hsl
-  @rgb16bit:Grayscale23
-  @rgb16bit:Nord
-  @rgb16bit:Solarized
-  @rgb16bit:Tango
-  @rgb16bit:Tango16dark
-  @rgb16bit:Xorg
-  @rgb16bit:Xterm16
+chauvet_themex_recipe_target_printf=(
 )
 
 case "${REDO_TARGET-}" in
@@ -66,7 +67,7 @@ case "${REDO_TARGET-}" in
 ( all|[@:]all )
   ;;
 
-( @rgbtxt:chart:* )
+( @svg:card:* | @rgbtxt:chart:* )
     export SWATCH=180 COLS=rgbhex,hls,lab \
       LABEL_FMT="{outname} (RGB and HLS card, {count} swatches) - Chauvet v${CHAUVET_VER}"
   ;;
@@ -74,6 +75,10 @@ case "${REDO_TARGET-}" in
 esac
 
 case "${REDO_TARGET-}" in
+
+( @svg:card:*:Chauvet.* )
+    export VERSION=0.0.0-abc123
+    export GRID=3,6 ;;
 
 ( @rgbtxt:chart:BunsenLabs-boron )   export GRID=9,2 ;;
 ( @rgbtxt:chart:BunsenLabs-boron* )  export GRID=3,6 ;;

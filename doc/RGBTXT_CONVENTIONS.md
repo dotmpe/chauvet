@@ -1,5 +1,5 @@
 ---
-title: rgb.txt file format conventions
+title: Chauvet rgb.txt file format conventions
 category: [conventions]
 status: draft
 ---

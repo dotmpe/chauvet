@@ -5,7 +5,7 @@ compileShTpl ()
 	false
 }
 
-# Read 16bit RGB TSV, output SASS :root rule with colorname definitions.
+# Read 24bit RGB TSV, output SASS :root rule with colorname definitions.
 # Converts comments with meta attributes to CSS line commments.
 writeSass () # ~
 {

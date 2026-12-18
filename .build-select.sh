@@ -17,6 +17,50 @@ esac &&
 
 case "${1:?}" in
 
+( @data )
+      #redo-ifchange @env:a:chauvet_data_target "${chauvet_data_target[@]:?}"
+      : "${1##*:}"
+      declare name="${_%.rgb.tsv}" chauvet_data_recipe_target
+
+      xredo_expand_printf_arr chauvet_data_recipe_target{_printf,} "$name" &&
+      if [[ ! ${chauvet_data_recipe_target[*]:+set} ]]; then
+        :failerr "No target group configured for recipe ${1@Q}"
+        return
+      fi &&
+      redo-ifchange "@env:a:chauvet_data_recipe_target_printf" \
+            "${chauvet_data_recipe_target[@]}"
+    ;;
+
+( @rgbtab:* )
+: about 'Default pattern recipe group for 24bit RGB palette, build all artefacts'
+      : "${1##*:}"
+      declare name="${_%.rgb.tsv}" chauvet_data_recipe_target
+
+      xredo_expand_printf_arr chauvet_data_recipe_target{_printf,} "$name" &&
+      if [[ ! ${chauvet_data_recipe_target[*]:+set} ]]; then
+        :failerr "No target group configured for recipe ${1@Q}"
+        return
+      fi &&
+      redo-ifchange "@env:a:chauvet_data_recipe_target_printf" \
+            "${chauvet_data_recipe_target[@]}"
+    ;;
+
+( @data:yrgb:* )
+    ;;
+
+( @dist:themex:* )
+      : "${1##*:}"
+      declare name="${_%.rgb.tsv}" chauvet_dist_themex_recipe_target
+
+      xredo_expand_printf_arr chauvet_dist_themex_recipe_target{_printf,} "$name" &&
+      if [[ ! ${chauvet_dist_themex_recipe_target[*]:+set} ]]; then
+        :failerr "No target group configured for recipe ${1@Q}"
+        return
+      fi &&
+      redo-ifchange "@env:a:chauvet_dist_themex_recipe_target_printf" \
+            "${chauvet_dist_themex_recipe_target[@]}"
+    ;;
+
 ( @env:a:* )
       : "${1#@env:a:}"
       if_ok "$(declare -p "${_:?Array variable name expected}")" &&
@@ -51,10 +95,16 @@ case "${1:?}" in
       fi
     ;;
 
+( @rgbtxt::all:* )
+      : "${1##*:}"
+      TODO
+    ;;
+
 ( @rgbtxt:chart:* )
 : about 'Build tabular swatch grid (set GRID to customize)'
       : "${1##*:}"
       declare name="${_%.rgb.tsv}" rgbtxtupdate
+
       rgbtxtupdate="$B/rgbtxt:update:${name:?RGB.txt filename expected}"
       redo-ifchange "@rgbtxt:update:${name}" &&
       >&2 mkdir -p "$D/chart" &&
@@ -81,7 +131,7 @@ case "${1:?}" in
       redo-ifchange "${rgbtxtdata:?}"
     ;;
 
-( @rgbtxt:vars:16bit:py:* )
+( @rgbtxt:vars:24bit:py:* )
       # Write as variable assignments, decimal int pairs, comma separated in ()
       : "${1##*:}"
       declare name="${_%.rgb.tsv}" rgbtxt{data,vars}
@@ -257,6 +307,62 @@ case "${1:?}" in
       redo-ifchange "@sass:tab:${name}" &&
       < "${sasstab}" > "${sassthemex}" bash tool/bash/sass.sh typeThemex
       exit
+    ;;
+
+
+( @svg:card:env:*:* )
+      redo-always
+      : "${1#@svg:card:env:}"
+      declare keys=${_%%:*} env # src=${_#*:} name; name="${src%.rgb.tsv}"
+      for k in ${keys//,/ }; do
+        declare -n _ref=${k:?} &&
+        if [[ ${_ref:+set} ]]; then
+          env+="${_ref@A} ${k}=${_ref@Q}"$'\n' || return
+        fi
+      done &&
+      if [[ ${env:+set} ]]; then
+        redo-stamp <<< "$env"
+      fi
+    ;;
+
+( @svg:card:hex:* )
+      : "${1##*:}"
+      declare name="${_%.rgb.tsv}" rgbtxtdata
+      rgbtxtdata="$B/rgbtxt:data:${name:?RGB.txt filename expected}"
+      : "${1##*:}"
+      declare name="${_%.rgb.tsv}" rgbtxtdata
+      rgbtxtdata="$B/rgbtxt:data:${name:?RGB.txt filename expected}"
+      rgbtxtcard="$D/card/hex/${name:?RGB.txt filename expected}"
+
+      redo-ifchange @rgbtxt:data:"$name" tool/py/cards.py \
+          @svg:card:env:GRID,SWATCH,WIDTH,HEIGHT,PAGE_PADDING:"$name" &&
+      :to-v mkdir -p "$D/card/hex" &&
+
+      < "${rgbtxtdata}" COLS=rgbhex OUTPUT="${rgbtxtcard:?}.svg" python tool/py/cards.py &&
+      < "${rgbtxtcard:?}.svg" redo-stamp &&
+      :to-v convert "${rgbtxtcard:?}.svg" "${rgbtxtcard:?}.png"
+    ;;
+
+( @svg:card:hls,lab:* )
+      : "${1##*:}"
+      declare name="${_%.rgb.tsv}" rgbtxtdata
+      rgbtxtdata="$B/rgbtxt:data:${name:?RGB.txt filename expected}"
+      rgbtxtcard="$D/card/hls,lab/${name:?RGB.txt filename expected}"
+
+      redo-ifchange @rgbtxt:data:"$name" tool/py/cards.py \
+          @svg:card:env:GRID,SWATCH,WIDTH,HEIGHT,PAGE_PADDING:"$name" &&
+      :to-v mkdir -p "$D/card/hls,lab" &&
+
+      < "${rgbtxtdata}" COLS=hls,lab OUTPUT="${rgbtxtcard:?}.svg" python tool/py/cards.py &&
+      < "${rgbtxtcard:?}.svg" redo-stamp &&
+      :to-v convert "${rgbtxtcard:?}.svg" "${rgbtxtcard:?}.png"
+    ;;
+
+( @svg:card:* )
+      : "${1##*:}"
+      declare name="${_%.rgb.tsv}"
+
+      redo-ifchange @svg:card:hex:"$name" @svg:card:hls,lab:"$name"
     ;;
 
 

@@ -1,6 +1,13 @@
-.local
+__pycache__/
 .chauvet
-.redo
-__pycache__
+.local/cache/
+.local/user/
+.local/build/
+.local/*venv/
+*.egg-info/
 *.ipynb
+*.py[cod]
+.redo
+build/
 dist/
+.tags

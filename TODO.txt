@@ -2,3 +2,34 @@
 
   Start working on a more structured approach to track feature and environment as orthogonal trees with histories (ie. branches), and specific editions and versions (tags).
   This starts with tracking TODO and making cross-project indices.
+
+(Z) 2026-10-14 - NOTE: sass is a reduced-syntax, smarter cascading stylesheet (CSS) format. \
+
+  It is a tempting source format because it applies properties to groups easily,
+  and has some concepts of different *tag* groups (by Id, by class, pseudo class, attribute).
+  Too much to go into, SASS has functions, mixins, and all that asides of variables.
+
+  Its real conceptual parent is SCSS, which is a proper CSS superset language;
+  and SASS is a reduced syntax (indented) variant. But that also requires a 
+  complex processor. 
+
+(E) 2026-10-14 - TODO: make common_env.bash an auto-updated copy, I don't want anything else @dev
+(F) 2026-10-14 - TODO: move Jupyter notebooks to their own submodule repo @dev
+(E) 2026-11-09 - TODO: modernize project, clean up requirements.*; added pyproject.toml @project \
+  the entire setup may need some reconsideration, current source is a TSV derived from X11 rgb.txt type files (src/rgbtab/*.tsv)
+
+  The new format to be used on dev hosts is a YAML processed by uc-ymap to generate configuration settings.
+  The initial example is `i3wm.srgb.yaml` which shall document all the default colors for i3wm and a selection of third party programs.
+  Copies of colorschemes `theme-Nord.srgb.yaml` and `theme-Solarized.srgb.yaml` have been drafted as well in src/yrgb/ for possible processing.
+
+(C) 2026-11-10 - TODO: detect colors from image; @dev @cli
+(C) 2026-11-10 - TODO: generate names for color set; @dev @cli
+(C) 2026-11-10 - TODO: save and load named color swatch sets; @dev @cli \
+  - Use the new .cli module; Adobe Swatch Exchange (ASE) seems to be the only format that is readable (checkout swatch package) and meaningful, beside rgb.txt type(s) (that Gpick can read and show at least).
+  - Gpick native .gpa files looks like a simple binary with ASCII strings 'name' and 'color' and some presumably uint32/uint8 data bytes for header/count/RGB values, inspect `xxd ~/.config/gpick/autosave.gpa | head -40`
+
+  - Native RGBSwatch / SwatchSet, JSON machine I/O, and rgb.txt load/save are in chauvettk (`show`, `convert`). ASE is still open.
+  I think internal or cached format should be a JSON representation for one or two schema that map (marshall/unmarshall) to a native swatch type
+  One class RGBSwatch that takes in either 6-digit hexadeximal or a RGB tuple, plus a name should do it.
+  The entire set is a named instance as well, not just a plain list it should have metadata envelope with minimal typical dist type fields (name, version, author std boring stuff)
+  But I still do not want to see or edit JSON, except AST serializations or interactive pipelines only, ie. as I/O or machine readable API/dist format perhaps.

@@ -1,0 +1,13 @@
+---
+colors:
+  hexcolor_com:
+    Happy_Hippo: 0x888a85  i3_bar_statusline_custom_chauvet
+    Magic_Carpet: 0x8787af X11_LightSlateGray
+    Ottoman_Red: 0xef2929 Tango_ScarletRed_Light
+    Fennel_Flower: 0x87afff X11_SkyBlue2
+    Back_In_Black: 0x1c171c
+    Knights_Armor: 0x555753 Tango_Aluminium_Dark2
+    Chicken_Masala: 0xd78700 Chauvet_Orange_3
+    Chicken_Masala: 0xcd8500 X11_Orange3
+    Gameboy_Screen: 0x87af00 X11_Yellow4 Chauvet_Green Bright_Apple_Green
+    Periwinkle: 0x8787ff X11_LightSlateBlue

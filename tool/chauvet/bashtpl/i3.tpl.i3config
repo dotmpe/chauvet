@@ -1,0 +1,44 @@
+# inactive: #$theme__statusline_inactive
+# foreground: #FFFFFF
+# background: #000000
+
+bar {
+  colors {
+    background #$color__bar_background
+
+    # Color for the text in the statusline
+    statusline #$theme__statusline_normal
+
+    # Color for the separator character in the statusline
+    separator #$color__bar_separator
+
+    focused_workspace #$theme__focus #d78700 #ff8700 $background
+    active_workspace #78492a #582000 #bcbcbc
+    inactive_workspace #1c1c1c #303030 $inactive
+    urgent_workspace #$chauvet256_blue2 #$chauvet256_blue2 $background
+
+  }
+}
+
+client.focused          #78492a #582000 #949494 #ff8700 #582000
+client.focused_inactive #1c1c1c #303030 $inactive #af5f00 $background
+client.unfocused        #1c1c1c $background $inactive #00ff00 $background
+
+client.background       $inactive
+
+
+# Default i3 WM color scheme
+
+# <colorclass>   <border> <background> <text> <indicator> <child_border>
+
+# client.focused          #4C7899 #285577 $foreground #2E9EF4   #285577
+# client.focused_inactive #303030 #5F676A $foreground #484E50   #5F676A
+# client.unfocused        #303030 #1C1C1C #888888 #FF0000   #1C1C1C
+# client.urgent           #2F343A #900000 $foreground #900000   #900000
+# client.placeholder      $background #0C0C0C $foreground $background   #0C0C0C
+
+# client.background       $foreground
+
+# bg: 34.56 -> 22.14
+# border: 48.6 -> 36.18
+
