@@ -1,3 +1,7 @@
+---
+profile: srgb-hex-names
+description:
+  These are just the primary and secondary colors in 4 shades from an X11 rgb.txt
 colors:
   common_rgb:
     Black: 000000

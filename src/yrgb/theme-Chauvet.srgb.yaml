@@ -1,6 +1,7 @@
 ---
+# XXX: profile: srgb-hex-names
 colors:
-  chauvet256:
+  Chauvet_x11:
     Orange1: ff8700 
     Orange2: d78700 Chicken_Masala
     Orange3: d75f00 
@@ -53,3 +54,4 @@ tag:
   i3_status_workspace_inactive_text: Grey46
   statusline_active: Grey46
 
+#

@@ -1,0 +1,170 @@
+---
+colors:
+  blboron:
+    0:   2B454F Dark_blue_grey  
+
+    1:   BC4B4F Dusty_red
+    2:   4BBC97 Greeny_blue
+    3:   BC7B4B Clay_brown
+    4:   4B8BAD Dirty_blue
+    5:   BC5B4B Dark_salmon
+    6:   678B8B Steel_grey
+    7:   AFBCC9 Bluey_grey      Hexcolor:Stainless_Steel ~Pantone_5435
+    8:   346078 Metallic_blue
+    9:   D54F53 Faded_red
+    10:  4FD5A9 Green_blue
+    11:  D5884F Clay_brown
+    12:  4F9BC3 Dirty_blue
+    13:  D56A4F Terracota
+    14:  709B9B Greyish_teal
+    15:  FFFFFF White
+    16:  1E2B2E Charcoal     background
+    17:  D7E8E8 Silver       foreground
+
+# TODO: add some tints/shades to fit onto i3wm defaults (0-21) below
+maps:
+  i3wm_bar:
+    background: "#{21}"
+    foreground: "#{20}"
+    separator:  "#{12}"
+
+    good:     "#00FF00"
+    bad:      "#FF0000"
+    degraded: "#FFFF00"
+
+    # border background foreground
+    active_workspace:   "#{5} #{6} #{20}"
+    binding_mode:       "#{9} #{10} #{20}"
+    focused_workspace:  "#{0} #{1} #{20}"
+    inactive_workspace: "#{5} #{6} #{7}"
+    urgent_workspace:   "#{9} #{10} #{20}"
+
+  i3wm_client: # class         border bground text indicator child_border
+    client_focused:            "#{0} #{1} #{20} #{2} #{1}"
+    client_focused_inactive:   "#{5} #{3} #{20} #{4} #{3}"
+    client_unfocused:          "#{5} #{6} #{7} #{8} #{6}"
+    client_urgent:             "#{9} #{10} #{20} #{10} #{10}"
+    client_placeholder:        "#{21} #{11} #{20} #{21} #{11}"
+    client_background:         "#{20}"
+
+  i3wm_nagbar:
+    custom_text_default: "#{18}"
+    custom_bground_default: "#{20}"
+    custom_border_default: "#{17}"
+    custom_border_bottom_default: "#{17}"
+    custom_button_bground_default: "#{19}"
+
+    error_text: "#{20}"
+    error_border: "#{13}"
+    error_border_bottom: "#{14}"
+
+    warning_text: "#{20}"
+    warning_bground: "#{16}"
+    warning_border: "#{17}"
+    warning_border_bottom: "#{17}"
+    warning_button_bground: "#{15}"
+
+  i3blocks:
+    bright: "#{12}"
+    normal: "#{7}"
+    #normal: "#{3}"
+    dimmed: "#{3}"
+    #dimmed: "#{4}"
+    in: "#{10}"
+    out: "#{8}"
+    active: "#{11}"
+
+  dmenu:
+    normal_text: "#BBBBBB"
+    normal_bground: "#{6}"
+    selected_text: "#EEEEEE"
+    selected_bground: "#{1}"
+
+  #dunst:
+  #lemonbar:
+  #stats:
+  
+  xresources:
+
+    xapps: |
+
+      oneko*foreground: #{2}
+      oneko*background: #{0}
+
+      oclock*background: #{21}
+      oclock*BorderColor: #{0}
+      oclock*hour: #{2}
+      oclock*minute: #{10}
+      oclock*jewel: #{3}
+
+      xeyes*foreground: ColorFg
+      !xeyes*background: ColorBg
+      xeyes*outline: Color0
+      xeyes*center: ColorBg
+
+    xmenu: |
+      xmenu*foreground: ColorFg
+      xmenu*background: ColorBg
+      ! FIXME: bl style for xmenu
+      !XMenu.background:               #D4D0C8
+      !XMenu.foreground:               #000000
+      XMenu.activeBackground:         #0A246A
+      XMenu.activeForeground:         #FFFFFF
+      XMenu.separatorColor:           #808080
+      XMenu.borderColor:              #404040
+
+    xosview: |
+      xosview*meterLabelColor: BunsenBoron2
+
+      xosview*loadProcColor: BunsenBoronTitleBarBg
+      xosview*loadWarnColor: BunsenBoron6
+      xosview*loadCritColor: BunsenBoron1
+      xosview*loadIdleColor: BunsenBoron0
+
+      xosview*cpuUserColor: BunsenBoron3
+      xosview*cpuSystemColor: BunsenBoron5
+      xosview*cpuWaitColor: BunsenBoron6
+      xosview*cpuFreeColor: BunsenBoron0
+
+      xosview*memUsedColor: BunsenBoron3
+      xosview*memBufferColor: BunsenBoron6
+      xosview*memCacheColor: BunsenBoron7
+      xosview*memFreeColor: BunsenBoronTitleBarBg
+      xosview*memSlabColor: BunsenBoron4
+
+      xosview*swapUsedColor: BunsenBoron2
+      xosview*swapFreeColor: BunsenBoron0
+
+      xosview*pageInColor: BunsenBoron2
+      xosview*pageOutColor: BunsenBoron4
+      xosview*pageIdleColor: BunsenBoron0
+
+      xosview*netInColor: BunsenBoron3
+      xosview*netOutColor: BunsenBoron4
+      xosview*netBackground: BunsenBoron0
+
+    app_term16: |
+
+      *foreground: foregroundColor
+      *background: backgroundColor
+
+      *cursorColor: cursorColor
+
+      *color0:  BunsenBoron0
+      *color8:  BunsenBoron8
+      *color1:  BunsenBoron1
+      *color9:  BunsenBoron9
+      *color2:  BunsenBoron2
+      *color10: BunsenBoron10
+      *color3:  BunsenBoron3
+      *color11: BunsenBoron11
+      *color4:  BunsenBoron4
+      *color12: BunsenBoron12
+      *color5:  BunsenBoron5
+      *color13: BunsenBoron13
+      *color6:  BunsenBoron6
+      *color14: BunsenBoron14
+      *color7:  BunsenBoron7
+      *color15: BunsenBoron15
+
+#

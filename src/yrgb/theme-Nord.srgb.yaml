@@ -1,0 +1,33 @@
+---
+profile: srgb-hex-names
+metadata:
+  version: 2.0.0
+  author: Arctic Ice Studio (nordtheme.com)
+  name: Nord
+  description: An arctic, north-bluish color palette
+  baseColor: dark
+  colorSpaceName: sRGB
+colors:
+  Nord: # hex name dec 
+    # Polar night (dark backgrounds)
+    - 2E3440	nord0	46 52 64	8
+    - 3B4252	nord1	59 66 82	20
+    - 434C5E	nord2	67 76 94	29
+    - 4C566A	nord3	76 86 106	39
+    # Snow Storm (light foregrounds)
+    - D8DEE9	nord4	216 222 233	189
+    - E5E9F0	nord5	229 233 240	202
+    - ECEFF4	nord6	236 239 244	209
+    # Frost (blue/cyan accents)
+    - 8FBCBB	nord7	143 188 187	117
+    - 88C0D0	nord8	136 192 208	111
+    - 81A1C1	nord9	129 161 193	100
+    - 5181AC	nord10	81 129 172	52
+    # Aurora (warm accents)
+    - BF616A	nord11	191 97 106	145
+    - D08770	nord12	208 135 112	166
+    - EBCB8B	nord13	235 203 139	202
+    - A3BE8C	nord14	163 190 140	135
+    - B48EAD	nord15	180 142 173	143
+
+#

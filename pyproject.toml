@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "chauvettk"
 version = "0.0.0-dev"
 description = "Chauvet color theme toolkit"
-readme = "README.md"
+readme = "ReadMe.rst"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "B. van Berkum <dev@dotmpe.com>" }]
@@ -21,11 +21,12 @@ dev = ["pytest", "ruff"]
 chauvet-tk = "chauvettk.cli:main"
 
 [tool.setuptools.packages.find]
-where = ["src/py"]
+where = ["tool/py"]
+exclude = ["tests*"]
 
 [tool.pytest.ini_options]
-testpaths = ["test/py/chauvettk_test"]
-pythonpath = ["src/py"]
+testpaths = ["tool/py/tests"]
+pythonpath = ["tool/py"]
 
 [tool.ruff]
 line-length = 100

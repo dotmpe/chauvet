@@ -1,10 +1,13 @@
 # Chauvet development notes
 
 ## Current status
-- Both Vim and Tmux repos are out of date, and parts of this are a bit stale.
+- Native color sets are `RGBSwatch` and `SwatchSet` in `tool/py/chauvettk/swatch.py`. Edit rgb.txt or a Chauvet `.rgb.tsv`.
+  `chauvet-tk show` prints the set, and `chauvet-tk convert` writes JSON only as a machine copy.
 - rgb.txt reading and SVG/PNG renders are somewhat working, mostly. And I'm
   more interesting in comparing and eventually picking colors on a calibrated
   setup.
+- Both Vim and Tmux repos are out of date, and parts of this are a bit stale.
+
 - A the different theme file support is on the backburner, more effort in
   tooling and source format changes are needed.
 - This document ends in a mess of copy-paste pieces, the tasks (TODO.txt) should
