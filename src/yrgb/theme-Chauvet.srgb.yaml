@@ -1,10 +1,10 @@
 ---
-# XXX: profile: srgb-hex-names
+profile: srgb-hex-names
 colors:
   Chauvet_x11:
-    Orange1: ff8700 
+    Orange1: ff8700
     Orange2: d78700 Chicken_Masala
-    Orange3: d75f00 
+    Orange3: d75f00
 
     chauvet_green: 87af00 X11_Yellow4 Gameboy_Screen Bright Apple Green
     chauvet_red: ef2929 Tango_ScarletRed_Light Ottoman_Red
@@ -19,25 +19,21 @@ colors:
     Grayscale23_Grey11: 1c1c1c
     X11_Grey67: ababab
 
-Cornsilk1	FFF8DC Pale beige
-
-Gold1	FFD700 Bold warm yellow
-DarkOrange3	AF5F00 
-LightGoldenrod2	EEDC82 
-
-SkyBlue2	87AFFF 
-LightSlateBlue	8787FF Blue-saturated purple
-LightSlateGray	8787AF Blue-green tinted medium grey
-
-DarkOliveGreen3	87AF5F 
-Wheat4	87875F 
-
-Yellow4	87AF00 Warm green
-Yellow3	D7D700 
-Khaki3	D7D75F 
-
-Red3	D70000 
-OrangeRed1	FF5F00 
+  Chauvet_x11_ref:
+    Cornsilk1: FFF8DC Pale beige
+    Gold1: FFD700 Bold warm yellow
+    DarkOrange3: AF5F00
+    LightGoldenrod2: EEDC82
+    SkyBlue2: 87AFFF
+    LightSlateBlue: 8787FF Blue-saturated purple
+    LightSlateGray: 8787AF Blue-green tinted medium grey
+    DarkOliveGreen3: 87AF5F
+    Wheat4: 87875F
+    Yellow4: 87AF00 Warm green
+    Yellow3: D7D700
+    Khaki3: D7D75F
+    Red3: D70000
+    OrangeRed1: FF5F00
 
 tag:
   good: chauvet_yellow_green
@@ -53,5 +49,3 @@ tag:
 
   i3_status_workspace_inactive_text: Grey46
   statusline_active: Grey46
-
-#

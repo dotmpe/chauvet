@@ -1,7 +1,8 @@
-- [Chauvet dev notes](CHAUVET_DEV.md).
+- [Chauvet dev notes](DEV_NOTES.md)
 - [Chauvet documents directory](DOC_MANIFEST.md)
-- [Chauvet project conventions](CONVENTIONS.md)
+- [Chauvet project conventions](CHAUVET_CONVENTIONS.md)
 - [Chauvet rgb.txt file format conventions](RGBTXT_CONVENTIONS.md)
-- [Chauvet theme project history](CHAUVET_HISTORY.md) A one-page history overview/log of the project.
+- [Chauvet theme project history](CHAUVET_HISTORY.md) — A one-page history overview/log of the project.
 - [Palette manifest](PALETTE_MANIFEST.md)
 - [Xorg rgb.txt notes](XORG_RGBTXT.md)
+- [Gpick notes](APP_GPICK.md)

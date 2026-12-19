@@ -1,3 +1,9 @@
+; @version: 1.0.0
+; @author: Xterm
+; @name: Grayscale 23
+; @description: Xterm 24-step greyscale ramp (indices 232-255, minus 235)
+; @baseColor: dark
+; @colorSpaceName: sRGB
 
 ;; 24-step greyscale gradient
 ;; TODO: Check for (linear) stepsize?

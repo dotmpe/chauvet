@@ -1,12 +1,13 @@
 ---
+profile: srgb-hex-names
 colors:
   dmenu_default:
-    0. bbbbbb Hexcolor__Dust_to_Dust    ~Pantone_4 Telegrey_4
-    1. 222222 Hexcolor__Lead            ~Pantone_7 Traffic_black
-    2. eeeeee Hexcolor__Mercury         Signal_white
-    3. 005577 Hexcolor__Night_Kite      ~Pantone_302 Capri_blue
+    0: bbbbbb Hexcolor__Dust_to_Dust    ~Pantone_4 Telegrey_4
+    1: 222222 Hexcolor__Lead            ~Pantone_7 Traffic_black
+    2: eeeeee Hexcolor__Mercury         Signal_white
+    3: 005577 Hexcolor__Night_Kite      ~Pantone_302 Capri_blue
 
-map:
+maps:
   dmenu:
     normal_text: "#$dmenu_default0"
     normal_bground: "#$dmenu_default1"

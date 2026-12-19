@@ -1,3 +1,10 @@
+; @version: 0.0.1-dev
+; @author: .mpe
+; @name: Chauvet 256 (HSL order)
+; @description: Chauvet palette ordered by hue (xterm-256 quantized variants)
+; @baseColor: dark
+; @colorSpaceName: sRGB
+
 ;; XXX: just ordered by hue, see commented float value
 
 ; 0.0

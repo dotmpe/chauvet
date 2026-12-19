@@ -1,4 +1,5 @@
 ---
+profile: srgb-hex-names
 colors:
   blboron:
     0:   2B454F Dark_blue_grey  
@@ -20,6 +21,8 @@ colors:
     15:  FFFFFF White
     16:  1E2B2E Charcoal     background
     17:  D7E8E8 Silver       foreground
+    18:  162022 Bar_bg       bar background
+    19:  78CC96 Title_bar_bg title bar background
 
 # TODO: add some tints/shades to fit onto i3wm defaults (0-21) below
 maps:

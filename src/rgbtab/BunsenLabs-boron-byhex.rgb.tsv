@@ -1,3 +1,11 @@
+; @version: 1.0.0
+; @author: BunsenLabs Linux
+; @name: BunsenLabs Boron (by hex)
+; @description: BunsenLabs Boron palette ordered by hex/brightness
+; @baseColor: dark
+; @colorSpaceName: sRGB
+
+22 32 34	BunsenBoronBarBg	162022
 30 43 46	BunsenBoronBg	1E2B2E	-7
 43 69 79	BunsenBoron0	2B454F	8
 52 96 120	BunsenBoron8	346078	21
@@ -7,6 +15,7 @@
 79 155 195	BunsenBoron12	4F9BC3	55
 75 188 151	BunsenBoron2	4BBC97	55
 79 213 169	BunsenBoron10	4FD5A9	62
+120 204 150	BunsenBoronTitleBarBg	78CC96
 188 123 75	BunsenBoron3	BC7B4B	145
 188 91 75	BunsenBoron5	BC5B4B	140
 188 75 79	BunsenBoron1	BC4B4F	138

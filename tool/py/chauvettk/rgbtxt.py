@@ -86,7 +86,7 @@ SWATCH_FORMATS = ('json', 'rgbtxt', 'rgbtsv')
 
 _META_RE = re.compile(r'^[#;!]+\s*@([A-Za-z0-9_]+):\s*(.*?)\s*$')
 _HEX_COL_RE = re.compile(r'[0-9A-Fa-f]{6}')
-_INDEX_COL_RE = re.compile(r'\d+')
+_INDEX_COL_RE = re.compile(r'-?\d+')
 _COMMENT_ATTR = {key: attr for key, attr in COMMENT_FIELDS}
 
 
@@ -216,6 +216,8 @@ def _load_table(text: str, fmt: str, origin: str | None) -> SwatchSet:
     for row in rows:
         if isinstance(row, str):
             _take_comment(row, meta, extra)
+            continue
+        if row[0] is None and not any(str(col).strip() for col in row[1:]):
             continue
         swatches.append(_swatch_from_row(row))
     kwargs = _kwargs_from_header(fmt, meta, extra, origin)

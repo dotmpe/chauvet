@@ -1,3 +1,10 @@
+; @version: 1.0.0
+; @author: Tango Desktop Project
+; @name: Tango
+; @description: Tango Desktop Project icon theme palette
+; @baseColor: light
+; @colorSpaceName: sRGB
+
 239 41 41	ScarletRedLight	EF2929	179
 204 0 0	ScarletRedMedium	CC0000	141
 164 0 0	ScarletRedDark	A40000	105

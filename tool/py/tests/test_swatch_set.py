@@ -320,3 +320,51 @@ def test_sniff_without_format():
     assert load_swatch_set(StringIO(payload)).swatches[0].hex == "FF0000"
     with pytest.raises(SwatchError, match="cannot tell"):
         load_swatch_set(StringIO("not a palette\n"))
+
+
+def test_grid_spacers_and_signed_indexes():
+    text = """\
+; @version: 1
+; @author: a
+; @name: Spacers
+
+-
+30 43 46\tBunsenBoronBg\t1E2B2E\t-7
+7 54 66\tbase02\t073642\t-27\tDark bg
+"""
+    document = load_swatch_set(StringIO(text), fmt="rgbtsv")
+    assert [s.name for s in document.swatches] == ["BunsenBoronBg", "base02"]
+    assert document.swatches[0].note is None
+    assert document.swatches[1].note == "Dark bg"
+
+    bad = "; @version: 1\n; @author: a\n; @name: Bad\n\n-\tGhost\n"
+    with pytest.raises(SwatchError, match="no RGB value"):
+        load_swatch_set(StringIO(bad), fmt="rgbtsv")
+
+
+def test_all_rgbtab_palettes_load_and_reconciled():
+    files = sorted((ROOT / "src" / "rgbtab").glob("*.rgb.tsv"))
+    assert len(files) == 13
+    loaded = {}
+    for path in files:
+        doc = load_swatch_set(path)
+        assert doc.name
+        assert len(doc.swatches) > 0
+        loaded[path.name] = {s.name: s for s in doc.swatches}
+
+    assert loaded["Nord.rgb.tsv"]["nord10"].hex == "5E81AC"
+    assert loaded["BunsenLabs-boron.rgb.tsv"]["BunsenBoronBarBg"].hex == "162022"
+    assert loaded["BunsenLabs-boron.rgb.tsv"]["BunsenBoronTitleBarBg"].hex == "78CC96"
+    assert loaded["BunsenLabs-boron-byhex.rgb.tsv"]["BunsenBoronBarBg"].hex == "162022"
+    assert loaded["BunsenLabs-boron-byhex.rgb.tsv"]["BunsenBoronTitleBarBg"].hex == "78CC96"
+    assert len(loaded["Plan9.rgb.tsv"]) == 17
+    assert loaded["Plan9.rgb.tsv"]["LightCyan"].hex == "9EEFEF"
+    assert len(loaded["i3wm.rgb.tsv"]) == 22
+    assert loaded["i3wm.rgb.tsv"]["i3wm0"].hex == "4C7899"
+    assert [loaded["Xterm16.rgb.tsv"][n].note for n in ("Maroon", "Green", "Olive", "Navy")] == [
+        "color1",
+        "color2",
+        "color3",
+        "color4",
+    ]
+

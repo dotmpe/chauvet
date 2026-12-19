@@ -1,0 +1,26 @@
+; @version: 1.0.0
+; @author: Bell Labs (Plan 9 / rio), picked via Gpick
+; @name: Plan 9
+; @description: Plan 9 rio/acme UI color palette (neutrals + 12 tint colors)
+; @baseColor: light
+; @colorSpaceName: sRGB
+; @source: http://nixon-development.com/guis/plan9/
+
+0 0 0	Black	000000
+69 69 69	DarkGrey	454545
+117 117 117	MediumGrey	757575	Desktop
+154 154 154	Grey	9A9A9A
+255 255 255	White	FFFFFF
+
+158 239 239	LightCyan	9EEFEF	Window border
+81 162 162	Sea	51A2A2	Active window border
+239 239 158	Parchment	EFEF9E
+154 154 77	Khaki	9A9A4D
+0 170 255	Azure	00AAFF
+0 138 207	WaterBlue	008ACF
+138 138 207	Periwinkle	8A8ACF
+0 0 255	PrimaryBlue	0000FF
+255 170 170	DustyPink	FFAAAA
+186 93 93	LightMaroon	BA5D5D
+170 255 170	LightPastelGreen	AAFFAA
+69 138 69	LightForestGreen	458A45

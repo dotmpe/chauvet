@@ -7,7 +7,7 @@ colors:
     Fennel_Flower: 0x87afff X11_SkyBlue2
     Back_In_Black: 0x1c171c
     Knights_Armor: 0x555753 Tango_Aluminium_Dark2
-    Chicken_Masala: 0xd78700 Chauvet_Orange_3
-    Chicken_Masala: 0xcd8500 X11_Orange3
+    Chicken_Masala_Chauvet: 0xd78700 Chauvet_Orange_3
+    Chicken_Masala_X11: 0xcd8500 X11_Orange3
     Gameboy_Screen: 0x87af00 X11_Yellow4 Chauvet_Green Bright_Apple_Green
     Periwinkle: 0x8787ff X11_LightSlateBlue

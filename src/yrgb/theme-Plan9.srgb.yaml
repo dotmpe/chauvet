@@ -1,0 +1,30 @@
+---
+profile: srgb-hex-names
+metadata:
+  version: 1.0.0
+  author: Bell Labs (Plan 9 / rio), picked via Gpick
+  name: Plan 9
+  description: Plan 9 rio/acme UI color palette (neutrals + 12 tint colors)
+  baseColor: light
+  colorSpaceName: sRGB
+colors:
+  Plan9: # hex name dec
+    # Neutrals
+    - 000000 Black              0   0   0
+    - 454545 DarkGrey          69  69  69
+    - 757575 MediumGrey       117 117 117
+    - 9A9A9A Grey             154 154 154
+    - FFFFFF White            255 255 255
+    # Window chrome & tint colors
+    - 9EEFEF LightCyan        158 239 239
+    - 51A2A2 Sea               81 162 162
+    - EFEF9E Parchment        239 239 158
+    - 9A9A4D Khaki            154 154  77
+    - 00AAFF Azure              0 170 255
+    - 008ACF WaterBlue          0 138 207
+    - 8A8ACF Periwinkle       138 138 207
+    - 0000FF PrimaryBlue        0   0 255
+    - FFAAAA DustyPink        255 170 170
+    - BA5D5D LightMaroon      186  93  93
+    - AAFFAA LightPastelGreen 170 255 170
+    - 458A45 LightForestGreen  69 138  69

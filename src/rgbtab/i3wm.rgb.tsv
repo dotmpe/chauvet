@@ -1,0 +1,29 @@
+; @version: 1.0.0
+; @author: i3 Window Manager, picked via Gpick
+; @name: i3wm Default
+; @description: Default color palette for i3 window manager (0-21)
+; @baseColor: dark
+; @colorSpaceName: sRGB
+
+76 120 153	i3wm0	4C7899	Stormy blue
+40 85 119	i3wm1	285577	Ugly blue
+46 158 244	i3wm2	2E9EF4	Azure
+95 103 106	i3wm3	5F676A	Gunmetal
+72 78 80	i3wm4	484E50	Charcoal grey
+51 51 51	i3wm5	333333	Dark grey
+34 34 34	i3wm6	222222	Dark grey
+136 136 136	i3wm7	888888	Medium grey
+41 45 46	i3wm8	292D2E	Dark grey
+47 52 58	i3wm9	2F343A	Charcoal grey
+144 0 0	i3wm10	900000	Blood red
+12 12 12	i3wm11	0C0C0C	Black
+102 102 102	i3wm12	666666	Charcoal grey
+217 36 36	i3wm13	D92424	Scarlet
+71 9 9	i3wm14	470909	Deep brown
+255 193 0	i3wm15	FFC100	Marigold
+255 168 0	i3wm16	FFA800	Yellowish orange
+171 113 0	i3wm17	AB7100	Caramel
+0 43 54	i3wm18	002B36	Dark blue grey
+42 161 152	i3wm19	2AA198	Blue/green
+255 255 255	i3wm20	FFFFFF	Foreground white
+0 0 0	i3wm21	000000	Background black

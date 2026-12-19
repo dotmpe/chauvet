@@ -1,3 +1,10 @@
+; @version: 1.0.0
+; @author: GNOME Terminal / Tango Desktop Project
+; @name: Tango 16 Dark
+; @description: 16-color terminal mapping of Tango palette
+; @baseColor: dark
+; @colorSpaceName: sRGB
+
 46 52 54	AluminiumDark3	2E3436	8		color0
 204 0 0	ScarletRedMedium	CC0000	141		color1
 78 154 6	ChameleonDark	4E9A06	49		color2
