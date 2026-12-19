@@ -1,23 +1,21 @@
-"""Single definition for command-line parsing entry point(s):
-
-- The setuptools command script wrapper points directly here, to cli.main()
-- The .cli module has its own __main__ directing to main(), so the source can be
-  used as executable script directly
-- The python module __main__ entry also normally directs here to main()
-
-All of those are invocations to start a program as set by sys.argv, but each
-in a different apporach.
-
-Neither of the three paths checks for the actual program name in any way, so the
-command can be called anything. The actual cross-platform wrapper script is
-managed by setuptools.
-"""
+"""Single definition for command-line parsing entry point(s)."""
 from __future__ import annotations
 
 import argparse
+import json
 import logging
+import re
 import sys
+from pathlib import Path
 
+from .audit import (
+    audit_swatch_set,
+    build_ramp_swatch_set,
+    parse_hex_rgb,
+    render_audit_table,
+    resolve_background,
+)
+from .chart import CHART_METRICS, rasterize_svg_to_png, render_svg_chart
 from .rgbtxt import SWATCH_FORMATS, dump_swatch_set, load_swatch_set
 from .swatch import SwatchError, render_summary
 
@@ -27,6 +25,8 @@ __description__ = "Chauvet color theme toolkit"
 __usage_epilog__ = (
     "JSON is a machine copy. Edit rgb.txt or a Chauvet .rgb.tsv file."
 )
+
+_HEX_SEED_RE = re.compile(r"^#?[0-9A-Fa-f]{6}$")
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
@@ -56,7 +56,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     show = sub.add_parser("show", help="print the names and colors in a set")
     show.add_argument(
         "file",
-        help="rgb.txt, Chauvet .rgb.tsv, .rgb.txt, or .json. '-' reads stdin",
+        help="palette file (.rgb.tsv, rgb.txt, .json, .gpl, .gpa, .ase, .xdef, .css) or '-' for stdin",
     )
     _add_format(
         show,
@@ -74,6 +74,42 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         "How to write '-' or a filename without a known suffix. "
         "A known suffix wins. Without this flag, '-' prints the text summary.",
     )
+
+    chart = sub.add_parser("chart", help="render a deterministic SVG swatch chart")
+    chart.add_argument("infile", help="input palette file or '-'")
+    chart.add_argument("outfile", help="output SVG path or '-' for stdout")
+    chart.add_argument("--format", choices=SWATCH_FORMATS, help="input format override")
+    chart.add_argument("--cols", type=int, help="number of swatch columns")
+    chart.add_argument("--swatch-size", type=int, default=150, help="swatch tile size in px")
+    chart.add_argument(
+        "--metrics",
+        default="rgbhex,oklch",
+        help=f"comma-separated metrics ({', '.join(CHART_METRICS)})",
+    )
+    chart.add_argument("--title", help="override chart title")
+    chart.add_argument("--png", help="optional PNG output path via rsvg-convert/inkscape/convert")
+
+    audit = sub.add_parser("audit", help="audit swatches for Lab/OKLCH and WCAG contrast")
+    audit.add_argument("infile", help="input palette file or '-'")
+    _add_format(audit, "input format override")
+    audit.add_argument(
+        "--bg",
+        action="append",
+        dest="backgrounds",
+        help="background hex (#1E2B2E) or swatch name in infile (repeatable)",
+    )
+    audit.add_argument("--json", action="store_true", help="emit JSON report")
+
+    ramp = sub.add_parser("ramp", help="generate an OKLCH lightness ramp around a seed color")
+    ramp.add_argument("seed", help="6-digit hex (#4BBC97) or palette file path")
+    ramp.add_argument("--swatch", help="swatch name when seed is a palette file (default: first)")
+    ramp.add_argument("--steps", type=int, default=9, help="number of ramp steps (default: 9)")
+    ramp.add_argument("--lmin", type=float, default=0.14, help="minimum OKLCH lightness (default: 0.14)")
+    ramp.add_argument("--lmax", type=float, default=0.96, help="maximum OKLCH lightness (default: 0.96)")
+    ramp.add_argument("--chroma", type=float, default=1.0, help="chroma multiplier (default: 1.0)")
+    ramp.add_argument("--name", help="output SwatchSet name")
+    ramp.add_argument("-o", "--output", default="-", help="output path or '-' for stdout")
+    _add_format(ramp, "output format (default: text summary on '-')")
 
     return parser.parse_args(argv)
 
@@ -98,12 +134,29 @@ def main(argv: list[str] | None = None) -> None:
 
     try:
         _dispatch(args)
-    except SwatchError as exc:
+    except (SwatchError, ValueError, OSError) as exc:
         print(exc, file=sys.stderr)
         raise SystemExit(1) from exc
-    except OSError as exc:
-        print(exc, file=sys.stderr)
-        raise SystemExit(1) from exc
+
+
+def _resolve_ramp_seed(args: argparse.Namespace) -> tuple[str, tuple[int, int, int]]:
+    seed_arg = args.seed.strip()
+    if _HEX_SEED_RE.fullmatch(seed_arg):
+        rgb = parse_hex_rgb(seed_arg)
+        base_name = args.name or f"Color_{seed_arg.lstrip('#').upper()}"
+        return base_name, rgb
+
+    document = load_swatch_set(seed_arg)
+    if not document.swatches:
+        raise SwatchError(f"{seed_arg} has no swatches")
+    if args.swatch:
+        by_name = {sw.name: sw for sw in document.swatches}
+        if args.swatch not in by_name:
+            raise SwatchError(f"swatch {args.swatch!r} not found in {seed_arg}")
+        sw = by_name[args.swatch]
+    else:
+        sw = document.swatches[0]
+    return sw.name, sw.rgb
 
 
 def _dispatch(args: argparse.Namespace) -> None:
@@ -116,6 +169,53 @@ def _dispatch(args: argparse.Namespace) -> None:
         # --format is the output format. Do not use it to parse the input.
         document = load_swatch_set(args.infile)
         dump_swatch_set(document, args.outfile, fmt=args.format)
+        return
+    if args.command == "chart":
+        document = load_swatch_set(args.infile, fmt=args.format)
+        metrics = tuple(m.strip() for m in args.metrics.split(",") if m.strip())
+        svg = render_svg_chart(
+            document,
+            cols=args.cols,
+            swatch_size=args.swatch_size,
+            metrics=metrics,
+            title=args.title,
+        )
+        if args.outfile == "-":
+            if args.png:
+                raise SwatchError("--png requires an SVG file path (cannot combine with '-')")
+            sys.stdout.write(svg)
+        else:
+            svg_path = Path(args.outfile)
+            svg_path.parent.mkdir(parents=True, exist_ok=True)
+            svg_path.write_text(svg, encoding="utf-8")
+            if args.png:
+                png_path = Path(args.png)
+                png_path.parent.mkdir(parents=True, exist_ok=True)
+                rasterize_svg_to_png(svg_path, png_path)
+        return
+    if args.command == "audit":
+        document = load_swatch_set(args.infile, fmt=args.format)
+        bgs = None
+        if args.backgrounds:
+            bgs = [resolve_background(spec, document) for spec in args.backgrounds]
+        report = audit_swatch_set(document, backgrounds=bgs)
+        if args.json:
+            sys.stdout.write(json.dumps(report, indent=2) + "\n")
+        else:
+            sys.stdout.write(render_audit_table(report))
+        return
+    if args.command == "ramp":
+        seed_name, seed_rgb = _resolve_ramp_seed(args)
+        ramp_doc = build_ramp_swatch_set(
+            seed_rgb,
+            seed_name=seed_name,
+            steps=args.steps,
+            l_min=args.lmin,
+            l_max=args.lmax,
+            chroma_scale=args.chroma,
+            set_name=args.name,
+        )
+        dump_swatch_set(ramp_doc, args.output, fmt=args.format)
         return
     raise SwatchError(f"unknown command {args.command}")
 

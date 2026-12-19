@@ -3,7 +3,6 @@ from io import StringIO
 from pathlib import Path
 
 import pytest
-
 from chauvettk import RGBSwatch as ExportedSwatch
 from chauvettk.cli import main
 from chauvettk.rgbtxt import (
