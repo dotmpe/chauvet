@@ -34,3 +34,4 @@ x 2026-12-19 2026-11-09 modernize project, clean up requirements.*; added pyproj
   But I still do not want to see or edit JSON, except AST serializations or interactive pipelines only, ie. as I/O or machine readable API/dist format perhaps.
 (B) 2022-02-20 - TODO: replace syntastic with ALE and fix signs @vim
 (B) 2022-05-25 - TODO: use BG or unified env scheme to customize vim fill vs term bg (align $VIM_THEME_BG with tmux $BG) @vim @tmux
+(C) 2026-12-20 - TODO: build custom be5invis/Iosevka dist (gapless Term + Nerd Fonts / Material / Powerline symbols) from vendor checkout @fonts @dev

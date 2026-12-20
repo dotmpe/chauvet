@@ -2,10 +2,11 @@
 
 All notable changes to Chauvet and `chauvettk` will be documented in this file.
 
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+The format is based on [Keep a Changelog][], and this project adheres to [Semantic Versioning][].
 
-## [0.1.0] - 2026-12-20
+## [Unreleased][]
+
+## [0.1.0] (2026-12-20)
 
 ### Added
 - **Palette format I/O** (`chauvet-tk show` / `convert`): read and write Chauvet `.rgb.tsv` (with `@` metadata envelope), classic X11 `rgb.txt`, `.json`, `.gpl`, `.gpa`, `.ase`, `.xdef`, and `.css`.
@@ -23,3 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Removed
 - Legacy `Makefile`, SASS/ThemeX build scripts, `Chauvet.txt`, and superseded Python utilities (`rgbtxt.py`, `science.py`).
 - Legacy `XLogo/BL*` instance override from `render_xresources_theme()`.
+
+[Keep a Changelog]: https://keepachangelog.com/en/1.1.0/
+[Semantic Versioning]: http://semver.org
+[Unreleased]: https://github.com/dotmpe/chauvet/compare/v0.1.0...HEAD

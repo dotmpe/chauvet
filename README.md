@@ -4,7 +4,12 @@ An earthy/mossy color theme with bright orange and blue accents, together with `
 
 Named after the [Chauvet Cave](https://en.wikipedia.org/wiki/Chauvet_Cave) paintings of red ochre and charcoal on pale limestone.
 
-> **Note:** Some terminal/statusline assets (`chauvet-vim`, `chauvet-tmux`) expect fonts patched with [Powerline extra symbols](https://github.com/ryanoasis/powerline-extra-symbols) (see [Nerd Fonts](https://nerdfonts.com)).
+## Fonts
+
+Chauvet manages **color palettes and semantic themes only** — font configuration, sizing, and fallback chains are left to your host setup (`fontconfig`, `Xresources`, `rofi`, `conky`, etc.).
+
+- **Recommended monospace:** [Iosevka](https://github.com/be5invis/Iosevka) (especially `Iosevka Term` or custom parameterized builds for compact, tall terminal/launcher layouts).
+- **Statusline & icon glyphs:** Vim/Airline, Tmux, and bar configs that use rounded/slanted separators or UI icons expect a font patched with [Powerline Extra Symbols](https://github.com/ryanoasis/powerline-extra-symbols) and/or [Nerd Fonts](https://www.nerdfonts.com/) (see the [`ryanoasis/nerd-fonts`](https://github.com/ryanoasis/nerd-fonts) releases or `font-patcher` for Material/Devicons/Powerline glyphs).
 
 ## Repository Layout
 
