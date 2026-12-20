@@ -187,4 +187,27 @@ def test_cli_theme_show_validate_and_convert(tmp_path: Path, capsys):
     ])
     xdef_text = xdef_out.read_text(encoding="utf-8")
     assert "#define accent" in xdef_text
-    assert "#FF8700" in xdef_text
+    assert "#FD9033" in xdef_text
+
+
+def test_chauvet_oklch_all_foreground_and_accent_tokens_pass_wcag_aa():
+    theme = load_theme(YRGB_DIR / "theme-Chauvet.srgb.yaml")
+    expected_tokens = {
+        "fg",
+        "fg.strong",
+        "fg.muted",
+        "accent",
+        "link",
+        "link.visited",
+        "ok",
+        "warn",
+        "err",
+        "info",
+    }
+    for polarity in ("dark", "light"):
+        pal = theme.palette(polarity)
+        contrast = pal.contrast_against_paper()
+        assert set(contrast) == expected_tokens
+        for tok, entry in contrast.items():
+            assert entry["ratio"] >= 4.5, f"{polarity}.{tok} ratio {entry['ratio']} < 4.5"
+            assert entry["grade"] in {"AA", "AAA"}

@@ -3,6 +3,7 @@
 - [Chauvet project conventions](CHAUVET_CONVENTIONS.md)
 - [Chauvet rgb.txt file format conventions](RGBTXT_CONVENTIONS.md)
 - [Two-layer semantic theme schema](THEME_SCHEMA.md)
+- [Palette-to-config & docs pipeline](PIPELINE.md)
 - [Chauvet theme project history](CHAUVET_HISTORY.md) — A one-page history overview/log of the project.
 - [Palette manifest](PALETTE_MANIFEST.md)
 - [Xorg rgb.txt notes](XORG_RGBTXT.md)

@@ -343,7 +343,7 @@ def test_grid_spacers_and_signed_indexes():
 
 def test_all_rgbtab_palettes_load_and_reconciled():
     files = sorted((ROOT / "src" / "rgbtab").glob("*.rgb.tsv"))
-    assert len(files) == 13
+    assert len(files) == 14
     loaded = {}
     for path in files:
         doc = load_swatch_set(path)
@@ -351,6 +351,8 @@ def test_all_rgbtab_palettes_load_and_reconciled():
         assert len(doc.swatches) > 0
         loaded[path.name] = {s.name: s for s in doc.swatches}
 
+    assert len(loaded["Chauvet-oklch.rgb.tsv"]) == 31
+    assert loaded["Chauvet-oklch.rgb.tsv"]["ChauvetOrange"].hex == "FD9033"
     assert loaded["Nord.rgb.tsv"]["nord10"].hex == "5E81AC"
     assert loaded["BunsenLabs-boron.rgb.tsv"]["BunsenBoronBarBg"].hex == "162022"
     assert loaded["BunsenLabs-boron.rgb.tsv"]["BunsenBoronTitleBarBg"].hex == "78CC96"

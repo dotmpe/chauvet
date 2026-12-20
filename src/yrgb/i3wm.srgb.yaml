@@ -82,9 +82,9 @@ maps:
     active: "#{11}"
 
   dmenu:
-    normal_text: "#BBBBBB"
+    normal_text: "#{20}"
     normal_bground: "#{6}"
-    selected_text: "#EEEEEE"
+    selected_text: "#{17}"
     selected_bground: "#{1}"
 
   #dunst:
@@ -105,9 +105,12 @@ maps:
       oclock*jewel: #{3}
 
       xeyes*foreground: ColorFg
-      !xeyes*background: ColorBg
+      xeyes*background: ColorBg
       xeyes*outline: Color0
       xeyes*center: ColorBg
+
+      XLogo*foreground: Color2
+      XLogo*background: ColorBg
 
     xmenu: |
       xmenu*foreground: ColorFg
@@ -120,8 +123,9 @@ maps:
       XMenu.separatorColor:           #808080
       XMenu.borderColor:              #404040
 
-    # TODO: sync with ~/.conf
     xosview: |
+      xosview*foreground: ColorFg
+      xosview*background: ColorBg
       xosview*meterLabelColor: BunsenBoron2
 
       xosview*loadProcColor: BunsenBoronTitleBarBg

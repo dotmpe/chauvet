@@ -15,17 +15,28 @@
 
 See the plan section as well, for the when/where of certain features.
 
-## Dependencies
-- These are in `requirements.*.txt` list files.
-  Use the `apt` file for Debian hosts, or `build` for any Python pip environment.
+## Legacy Components Status
 
-  To isolate a pip installation:
+As of the `chauvettk` + two-layer semantic schema revival (`theme-*.srgb.yaml` + `chauvet-tk`):
+
+| Component | Status | Notes |
+| --- | --- | --- |
+| `tool/py/chauvettk/` (`chart`, `audit`, `ramp`, `theme`, `export`) | **Active** | Pure-Python Lab/OKLCH/WCAG, 8 swatch formats, web CSS/JSON & desktop X11/i3/dmenu/tmux/pywal/conky/shell/rofi exporters |
+| `tool/py/cards.py` | **Updated** | Thin wrapper delegating to `chauvettk.chart` (legacy `eval()`/`svgwrite`/`colormath` removed) |
+| `default.do`, `.build-select.sh`, `.env.sh` | **Legacy (retained)** | `redo` build plumbing kept; dead SASS/ThemeX targets pruned |
+| `chauvet-vim/` | **Submodule (stale)** | Manual Vim/Airline colors; update from `theme-Chauvet.srgb.yaml` or archive |
+| `chauvet-tmux/` | **Submodule (stale)** | Hardcoded 256-color powerline snippet; superseded by `chauvet-tk export desktop --target tmux` |
+| `rules/*.sass`, `tool/sass/`, `tool/chauvet/bashtpl/`, `tool/sh/`, `tool/bash/{rgb,sass}.sh`, `Chauvet.themex/`, `Makefile`, `Chauvet.txt`, `tool/py/{rgbtxt,science}.py`, `requirements.{apt,build}.txt` | **Removed** | Superseded by `chauvet-tk` + `pyproject.toml`; history retained in git |
+
+## Dependencies
+- Runtime and dev dependencies are declared in `pyproject.toml`:
 
 ```bash
-python3 -m venv .venv
-. .venv/bin/activate
-pip install -r requirements.build.txt
+python3 -m venv .local/chauvet-dev-venv
+.local/chauvet-dev-venv/bin/pip install -e '.[dev]'
 ```
+
+- Optional Jupyter/notebook dependencies remain in `requirements.science.txt` for `notebook/` experiments.
 
 - Install +Redo (apenwarr/redo, or the fork from dotmpe/redo) manually.
 

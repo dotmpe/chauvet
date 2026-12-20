@@ -13,8 +13,8 @@ Named after the [Chauvet Cave](https://en.wikipedia.org/wiki/Chauvet_Cave) paint
 - `tool/py/chauvettk/` — Python package and `chauvet-tk` CLI (`RGBSwatch`, `SwatchSet`, `rgbtxt` / `rgbtsv` / `json` I/O).
 - `tool/py/tests/` — Pytest suite for `chauvettk` and `src/rgbtab/` palettes.
 - `doc/` — Format specs, project conventions, palette manifest, and development notes.
-- `PLAN.md` & `TODO.txt` — Phased roadmap and active task tracker.
-- `chauvet-vim/`, `chauvet-tmux/`, `Chauvet.themex/`, `rules/`, `default.do`, `Makefile` — Editor/tmux submodules and legacy build/SASS experiments (see [DEV_NOTES](doc/DEV_NOTES.md)).
+- `TODO.txt` — Active task tracker.
+- `chauvet-vim/`, `chauvet-tmux/`, `default.do`, `.build-select.sh` — Editor/tmux submodules and legacy `redo` build plumbing (see [DEV_NOTES](doc/DEV_NOTES.md)).
 
 ## Palettes (`src/rgbtab/`)
 
@@ -22,8 +22,9 @@ Named after the [Chauvet Cave](https://en.wikipedia.org/wiki/Chauvet_Cave) paint
 | --- | --- | ---: | --- |
 | BunsenLabs Boron | `src/rgbtab/BunsenLabs-boron.rgb.tsv` | 20 | 16 terminal colors + Bg/Fg + host BarBg/TitleBarBg |
 | BunsenLabs Boron (hex) | `src/rgbtab/BunsenLabs-boron-byhex.rgb.tsv` | 20 | Same set ordered by hex/brightness |
-| Chauvet 256 | `src/rgbtab/Chauvet.rgb.tsv` | 17 | Signature earthy/orange/blue palette |
+| Chauvet 256 | `src/rgbtab/Chauvet.rgb.tsv` | 17 | Original xterm-256 quantized earthy/orange/blue palette |
 | Chauvet (HSL) | `src/rgbtab/Chauvet-hsl.rgb.tsv` | 17 | Hue-ordered xterm-256 quantized variants |
+| Chauvet OKLCH | `src/rgbtab/Chauvet-oklch.rgb.tsv` | 31 | Signature 24-bit OKLCH palette with WCAG AA+ dark/light poles |
 | Grayscale 23 | `src/rgbtab/Grayscale23.rgb.tsv` | 23 | Xterm 24-step greyscale ramp |
 | Nord | `src/rgbtab/Nord.rgb.tsv` | 16 | Arctic Ice Studio Nord palette |
 | Plan 9 | `src/rgbtab/Plan9.rgb.tsv` | 17 | Plan 9 `rio`/`acme` UI palette (via Gpick) |
@@ -45,8 +46,20 @@ python3 -m venv .local/chauvet-dev-venv
 # Inspect a palette
 .local/chauvet-dev-venv/bin/chauvet-tk show src/rgbtab/Chauvet.rgb.tsv
 
-# Convert between .rgb.tsv, classic rgb.txt, and .json
+# Convert between .rgb.tsv, classic rgb.txt, .gpl/.gpa/.ase/.xdef/.css, and .json
 .local/chauvet-dev-venv/bin/chauvet-tk convert src/rgbtab/Plan9.rgb.tsv - --format json
+
+# Audit WCAG contrast, inspect OKLCH ramps, and render SVG palette charts/wallpapers
+.local/chauvet-dev-venv/bin/chauvet-tk audit src/rgbtab/Chauvet-oklch.rgb.tsv --bg 201C16
+.local/chauvet-dev-venv/bin/chauvet-tk ramp "#FD9033" --steps 5
+.local/chauvet-dev-venv/bin/chauvet-tk chart src/rgbtab/Chauvet-oklch.rgb.tsv /tmp/chauvet-oklch.svg
+.local/chauvet-dev-venv/bin/chauvet-tk wallpaper src/yrgb/theme-Nord.srgb.yaml /tmp/nord.svg --style waves --png /tmp/nord.png
+.local/chauvet-dev-venv/bin/chauvet-tk wallpaper src/yrgb/theme-Chauvet.srgb.yaml ~/.local/share/backgrounds/chauvet/chauvet-photo.png --image /path/to/photo.jpg --polarity dark --profile root --tint accent
+
+# Validate semantic themes and export web/desktop bundles
+.local/chauvet-dev-venv/bin/chauvet-tk theme validate src/yrgb/theme-*.srgb.yaml
+.local/chauvet-dev-venv/bin/chauvet-tk export css src/yrgb/theme-*.srgb.yaml -o /tmp/chauvet_themes.css
+.local/chauvet-dev-venv/bin/chauvet-tk export desktop src/yrgb/theme-Chauvet.srgb.yaml --polarity both -o /tmp/chauvet-desktop
 
 # Run tests
 .local/chauvet-dev-venv/bin/pytest -q tool/py/tests/
@@ -55,6 +68,8 @@ python3 -m venv .local/chauvet-dev-venv
 ## Documentation
 
 - [Development Notes](doc/DEV_NOTES.md) — Current status, legacy `redo` build notes, and references (see also ImageMagick Lab colorspace notes[^1]).
+- [Palette-to-Config Pipeline](doc/PIPELINE.md) — End-to-end flow from swatch sources to desktop configs, `doc-atlas` web UIs, and reference charts.
+- [Theme Schema](doc/THEME_SCHEMA.md) — Two-layer semantic theme YAML schema (`colors` + `semantic_light`/`semantic_dark`).
 - [Project Conventions](doc/CHAUVET_CONVENTIONS.md) — Design goals, repository conventions, and YAML schema notes.
 - [rgb.txt Conventions](doc/RGBTXT_CONVENTIONS.md) — Classic X11 `rgb.txt` and Chauvet `.rgb.tsv` envelope specification.
 - [Palette Manifest](doc/PALETTE_MANIFEST.md) — Notable palettes and origins.

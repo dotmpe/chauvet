@@ -1,0 +1,41 @@
+; @version: 1.0.0
+; @author: Chauvet / BvB
+; @name: Chauvet OKLCH
+; @description: Perceptually harmonized 24-bit palette in OKLCH: dark charcoal & warm limestone light poles, WCAG AA+ semantic ramps
+; @baseColor: dark
+; @colorSpaceName: sRGB
+
+;; Dark polarity (charcoal & cave ochre on #201C16 paper)
+19 16 12	Charcoal0	13100C	Dark bg / Light fg.strong
+26 22 18	Charcoal1	1A1612	Dark bg.alt
+32 28 22	Charcoal2	201C16	Dark paper
+43 38 32	Charcoal3	2B2620	Dark panel
+73 67 59	Basalt0	49433B	Dark border
+111 104 94	Basalt1	6F685E	Dark border.strong
+169 162 151	Ash0	A9A297	Dark fg.muted
+223 217 203	Limestone0	DFD9CB	Dark fg
+248 242 225	Limestone1	F8F2E1	Dark fg.strong
+253 144 51	ChauvetOrange	FD9033	Dark accent
+134 180 250	ChauvetSky	86B4FA	Dark link
+215 144 57	ChauvetOchre	D79039	Dark link.visited
+151 187 87	ChauvetMoss	97BB57	Dark ok
+242 196 74	ChauvetGold	F2C44A	Dark warn
+233 102 91	ChauvetRedOchre	E9665B	Dark err
+148 158 244	ChauvetSlate	949EF4	Dark info
+
+;; Light polarity (limestone & burnt ochre on #FBF8ED paper)
+236 229 213	LimestoneBg	ECE5D5	Light bg
+242 237 223	LimestoneAlt	F2EDDF	Light bg.alt
+251 248 237	LimestonePaper	FBF8ED	Light paper
+227 218 201	LimestonePanel	E3DAC9	Light panel
+204 194 177	LimestoneBorder	CCC2B1	Light border
+162 151 133	LimestoneRule	A29785	Light border.strong
+95 85 72	OchreMuted	5F5548	Light fg.muted
+45 38 30	CharcoalInk	2D261E	Light fg
+163 78 0	BurntOchre	A34E00	Light accent
+45 90 156	DeepSkySlate	2D5A9C	Light link
+129 72 0	RoastedOchre	814800	Light link.visited
+78 106 8	DeepMoss	4E6A08	Light ok
+138 91 0	RawOchreGold	8A5B00	Light warn
+170 39 36	IronRedOchre	AA2724	Light err
+77 81 163	DeepSlateIndigo	4D51A3	Light info

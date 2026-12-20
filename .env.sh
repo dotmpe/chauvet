@@ -38,13 +38,7 @@ chauvet_rgbtab_recipe_target_printf=(
   "@rgbtxt:update:%s"
   "@rgbtxt:diff:%s"
 
-  #"@rgbtxt:sass:root:%s"
-  #"@rgbtxt:sass:all:%s"
   #"@rgbtxt:chart:%s"
-  #"@sass:shvars:%s"
-  #"@sass:tab:%s"
-
-  #"@sass:themex:%s"
 )
 chauvet_rgbtab_target=(
   @rgbtab:BunsenLabs-boron
@@ -57,9 +51,6 @@ chauvet_rgbtab_target=(
   @rgbtab:Tango16dark
   @rgbtab:Xorg
   @rgbtab:Xterm16
-)
-
-chauvet_themex_recipe_target_printf=(
 )
 
 case "${REDO_TARGET-}" in

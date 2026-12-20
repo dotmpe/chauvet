@@ -3,92 +3,83 @@ profile: srgb-hex-names
 metadata:
   id: chauvet
   name: Chauvet
-  version: 0.0.1-dev
-  author: .mpe
-  description: Earthy ochre and bright orange theme with sky-blue accents
+  version: 1.0.0
+  author: Chauvet / BvB
+  description: Signature cave-pigment theme harmonized in OKLCH with WCAG AA+ dark and light semantic poles
   defaultPolarity: dark
-  palette: ../rgbtab/Chauvet.rgb.tsv
+  palette: ../rgbtab/Chauvet-oklch.rgb.tsv
 colors:
-  Chauvet:
-    0: FF8700 DarkOrange
-    1: D78700 Orange3 Chicken_Masala
-    2: D75F00 DarkOrange3b
-    3: FFF8DC Cornsilk1 Pale_beige
-    4: FFD700 Gold1 Bold_warm_yellow
-    5: AF5F00 DarkOrange3
-    6: EEDC82 LightGoldenrod2
-    7: 87AFFF SkyBlue2 Fennel_flower
-    8: 8787FF LightSlateBlue Periwinkle
-    9: 8787AF LightSlateGray Magic_carpet
-    10: 87AF5F DarkOliveGreen3
-    11: 87875F Wheat4
-    12: 87AF00 Yellow4 Warm_green Gameboy_Screen
-    13: D7D700 Yellow3
-    14: D7D75F Khaki3
-    15: D70000 Red3
-    16: FF5F00 OrangeRed1
-    # Dark surfaces & accents
-    17: 121212 Dark_bg Grayscale23_Grey7
-    18: 1A1A1A Dark_alt_bg
-    19: 1C1C1C Dark_paper Grayscale23_Grey11
-    20: 262626 Dark_panel
-    21: 444444 Dark_border
-    22: 6C6C6C Dark_border_strong Greyscale23_45pct
-    23: D8D8C8 Dark_fg
-    24: A0A098 Dark_muted
-    25: EF2929 Chauvet_red Tango_ScarletRed_Light
-    # Light (limestone) surfaces & accents
-    26: EFE9D8 Light_bg
-    27: F5EFE0 Light_alt_bg
-    28: FCF9F0 Light_paper
-    29: E6DEC8 Light_panel
-    30: D1C7AE Light_border
-    31: A3987E Light_border_strong
-    32: 2E2B24 Light_fg
-    33: 615A4C Light_muted
-    34: 355DA8 Light_link
-    35: 8F4A00 Light_visited
-    36: 4E6E00 Light_ok
-    37: 9C5700 Light_warn
-    38: BF1E1E Light_err
-    39: 4D4DB8 Light_info
+  Chauvet: # hex name dec
+    # Dark polarity (charcoal & cave ochre on #201C16 paper)
+    0: 13100C Charcoal0 19 16 12
+    1: 1A1612 Charcoal1 26 22 18
+    2: 201C16 Charcoal2 32 28 22
+    3: 2B2620 Charcoal3 43 38 32
+    4: 49433B Basalt0 73 67 59
+    5: 6F685E Basalt1 111 104 94
+    6: A9A297 Ash0 169 162 151
+    7: DFD9CB Limestone0 223 217 203
+    8: F8F2E1 Limestone1 248 242 225
+    9: FD9033 ChauvetOrange 253 144 51
+    10: 86B4FA ChauvetSky 134 180 250
+    11: D79039 ChauvetOchre 215 144 57
+    12: 97BB57 ChauvetMoss 151 187 87
+    13: F2C44A ChauvetGold 242 196 74
+    14: E9665B ChauvetRedOchre 233 102 91
+    15: 949EF4 ChauvetSlate 148 158 244
+    # Light polarity (limestone & burnt ochre on #FBF8ED paper)
+    16: ECE5D5 LimestoneBg 236 229 213
+    17: F2EDDF LimestoneAlt 242 237 223
+    18: FBF8ED LimestonePaper 251 248 237
+    19: E3DAC9 LimestonePanel 227 218 201
+    20: CCC2B1 LimestoneBorder 204 194 177
+    21: A29785 LimestoneRule 162 151 133
+    22: 5F5548 OchreMuted 95 85 72
+    23: 2D261E CharcoalInk 45 38 30
+    24: A34E00 BurntOchre 163 78 0
+    25: 2D5A9C DeepSkySlate 45 90 156
+    26: 814800 RoastedOchre 129 72 0
+    27: 4E6A08 DeepMoss 78 106 8
+    28: 8A5B00 RawOchreGold 138 91 0
+    29: AA2724 IronRedOchre 170 39 36
+    30: 4D51A3 DeepSlateIndigo 77 81 163
 
 maps:
   semantic_dark:
-    bg: "#{17}"
-    bg.alt: "#{18}"
-    paper: "#{19}"
-    panel: "#{20}"
-    border: "#{21}"
-    border.strong: "#{22}"
-    fg: "#{23}"
-    fg.strong: "#{3}"
-    fg.muted: "#{24}"
-    accent: "#{0}"
-    link: "#{7}"
-    link.visited: "#{1}"
+    bg: "#{0}"
+    bg.alt: "#{1}"
+    paper: "#{2}"
+    panel: "#{3}"
+    border: "#{4}"
+    border.strong: "#{5}"
+    fg: "#{7}"
+    fg.strong: "#{8}"
+    fg.muted: "#{6}"
+    accent: "#{9}"
+    link: "#{10}"
+    link.visited: "#{11}"
     ok: "#{12}"
-    warn: "#{4}"
-    err: "#{25}"
-    info: "#{8}"
+    warn: "#{13}"
+    err: "#{14}"
+    info: "#{15}"
 
   semantic_light:
-    bg: "#{26}"
-    bg.alt: "#{27}"
-    paper: "#{28}"
-    panel: "#{29}"
-    border: "#{30}"
-    border.strong: "#{31}"
-    fg: "#{32}"
-    fg.strong: "#{17}"
-    fg.muted: "#{33}"
-    accent: "#{5}"
-    link: "#{34}"
-    link.visited: "#{35}"
-    ok: "#{36}"
-    warn: "#{37}"
-    err: "#{38}"
-    info: "#{39}"
+    bg: "#{16}"
+    bg.alt: "#{17}"
+    paper: "#{18}"
+    panel: "#{19}"
+    border: "#{20}"
+    border.strong: "#{21}"
+    fg: "#{23}"
+    fg.strong: "#{0}"
+    fg.muted: "#{22}"
+    accent: "#{24}"
+    link: "#{25}"
+    link.visited: "#{26}"
+    ok: "#{27}"
+    warn: "#{28}"
+    err: "#{29}"
+    info: "#{30}"
 
 tag:
   good: chauvet_yellow_green

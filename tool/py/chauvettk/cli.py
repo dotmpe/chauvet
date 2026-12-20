@@ -16,6 +16,12 @@ from .audit import (
     resolve_background,
 )
 from .chart import CHART_METRICS, rasterize_svg_to_png, render_svg_chart
+from .desktop import (
+    DESKTOP_TARGETS,
+    export_desktop_bundle,
+    export_desktop_dual_bundle,
+    render_desktop_target,
+)
 from .export import render_css_theme_bundle, render_web_manifest_json
 from .rgbtxt import SWATCH_FORMATS, dump_swatch_set, load_swatch_set
 from .swatch import SwatchError, render_summary
@@ -24,6 +30,14 @@ from .theme import (
     load_theme,
     render_theme_summary,
     validate_theme,
+)
+from .wallpaper import (
+    WALLPAPER_PROFILES,
+    WALLPAPER_STYLES,
+    WALLPAPER_TINTS,
+    grade_wallpaper_image,
+    parse_size,
+    render_wallpaper_svg,
 )
 
 __appname__ = "chauvet-tk"
@@ -162,6 +176,85 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     e_json.add_argument("files", nargs="+", help="one or more theme-*.srgb.yaml files")
     e_json.add_argument("-o", "--output", default="-", help="output JSON path or '-' for stdout")
 
+    e_desk = export_sub.add_parser(
+        "desktop",
+        help="generate desktop configs (Xresources, i3wm, dmenu, tmux, pywal, conky, shell, rofi)",
+    )
+    e_desk.add_argument("file", help="path to theme-*.srgb.yaml")
+    e_desk.add_argument(
+        "-o",
+        "--output",
+        default="-",
+        help="output directory (bundle) or file/'-' (with --target)",
+    )
+    e_desk.add_argument(
+        "--polarity",
+        choices=(*POLARITIES, "both"),
+        help="override theme defaultPolarity, or 'both' to write dark/ + light/ + default symlink",
+    )
+    e_desk.add_argument(
+        "--target",
+        choices=DESKTOP_TARGETS,
+        help="render a single target instead of writing the full bundle directory",
+    )
+
+    wallpaper = sub.add_parser(
+        "wallpaper",
+        help="render a deterministic smooth SVG wallpaper from a semantic theme",
+    )
+    wallpaper.add_argument("infile", help="path to theme-*.srgb.yaml")
+    wallpaper.add_argument("outfile", help="output SVG path or '-' for stdout")
+    wallpaper.add_argument(
+        "--polarity",
+        choices=POLARITIES,
+        help="override theme defaultPolarity",
+    )
+    wallpaper.add_argument(
+        "--style",
+        choices=WALLPAPER_STYLES,
+        default="waves",
+        help=f"wallpaper style (default: waves; choices: {', '.join(WALLPAPER_STYLES)})",
+    )
+    wallpaper.add_argument(
+        "--size",
+        default="1920x1080",
+        help="canvas dimensions WxH (default: 1920x1080)",
+    )
+    wallpaper.add_argument(
+        "--png",
+        help="optional PNG output path via rsvg-convert/inkscape/convert",
+    )
+    wallpaper.add_argument(
+        "--image",
+        help="local source photograph to grade into the theme OKLCH LUT (writes raster to outfile)",
+    )
+    wallpaper.add_argument(
+        "--profile",
+        choices=WALLPAPER_PROFILES,
+        default="root",
+        help=(
+            "tonal grading profile for --image mode: 'root' (minimal filtering, full depth) "
+            "or 'backdrop' (flattened for direct unshaded text); default: root"
+        ),
+    )
+    wallpaper.add_argument(
+        "--contrast",
+        type=float,
+        default=None,
+        help="override tonal contrast range 0.1..1.0 for --image mode (defaults: 0.90 root, 0.65 backdrop)",
+    )
+    wallpaper.add_argument(
+        "--tint",
+        choices=WALLPAPER_TINTS,
+        default="neutral",
+        help="highlight/midtone tint for --image mode (default: neutral)",
+    )
+    wallpaper.add_argument(
+        "--invert",
+        action="store_true",
+        help="reverse LUT luminance mapping in --image mode",
+    )
+
     return parser.parse_args(argv)
 
 
@@ -274,6 +367,51 @@ def _dispatch(args: argparse.Namespace) -> None:
     if args.command == "export":
         _dispatch_export(args)
         return
+    if args.command == "wallpaper":
+        theme_obj = load_theme(args.infile)
+        width, height = parse_size(args.size)
+        if args.image:
+            if args.outfile == "-":
+                raise SwatchError(
+                    "--image requires an output file path (cannot combine with '-')"
+                )
+            if args.png:
+                raise SwatchError(
+                    "--png cannot be combined with --image (pass the PNG path as outfile)"
+                )
+            grade_wallpaper_image(
+                theme_obj,
+                Path(args.image),
+                Path(args.outfile),
+                polarity=args.polarity,
+                width=width,
+                height=height,
+                profile=args.profile,
+                contrast=args.contrast,
+                tint=args.tint,
+                invert=args.invert,
+            )
+            return
+        svg = render_wallpaper_svg(
+            theme_obj,
+            polarity=args.polarity,
+            style=args.style,
+            width=width,
+            height=height,
+        )
+        if args.outfile == "-":
+            if args.png:
+                raise SwatchError("--png requires an SVG file path (cannot combine with '-')")
+            sys.stdout.write(svg)
+        else:
+            svg_path = Path(args.outfile)
+            svg_path.parent.mkdir(parents=True, exist_ok=True)
+            svg_path.write_text(svg, encoding="utf-8", newline="\n")
+            if args.png:
+                png_path = Path(args.png)
+                png_path.parent.mkdir(parents=True, exist_ok=True)
+                rasterize_svg_to_png(svg_path, png_path)
+        return
     raise SwatchError(f"unknown command {args.command}")
 
 
@@ -321,6 +459,41 @@ def _dispatch_theme(args: argparse.Namespace) -> None:
 
 
 def _dispatch_export(args: argparse.Namespace) -> None:
+    if args.export_command == "desktop":
+        theme_obj = load_theme(args.file)
+        if args.polarity == "both":
+            if args.target:
+                raise SwatchError("--polarity both cannot be combined with --target")
+            if args.output == "-":
+                raise SwatchError("export desktop bundle requires -o <directory> (or pass --target)")
+            written = export_desktop_dual_bundle(theme_obj, Path(args.output))
+            for path in written:
+                sys.stdout.write(f"{path}\n")
+            return
+        if args.target:
+            payload = render_desktop_target(
+                theme_obj,
+                args.target,
+                polarity=args.polarity,
+            )
+            if args.output == "-":
+                sys.stdout.write(payload)
+                return
+            out_path = Path(args.output)
+            out_path.parent.mkdir(parents=True, exist_ok=True)
+            out_path.write_text(payload, encoding="utf-8", newline="\n")
+            return
+        if args.output == "-":
+            raise SwatchError("export desktop bundle requires -o <directory> (or pass --target)")
+        written = export_desktop_bundle(
+            theme_obj,
+            Path(args.output),
+            polarity=args.polarity,
+        )
+        for path in written:
+            sys.stdout.write(f"{path}\n")
+        return
+
     themes = [load_theme(path) for path in args.files]
     if args.export_command == "css":
         payload = render_css_theme_bundle(themes)

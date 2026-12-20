@@ -1,5 +1,6 @@
 Palettes mentioned, included in `src/rgbtab/`, or notable.
 
+- **Chauvet OKLCH** — Signature cave-pigment palette in perceptually uniform OKLCH (`src/rgbtab/Chauvet-oklch.rgb.tsv`, `src/yrgb/theme-Chauvet.srgb.yaml`), 31 swatches with dark charcoal (`#201C16`) and warm limestone (`#FBF8ED`) poles, WCAG AA+ across all semantic foreground and accent tokens.
 - **Bell Labs Plan 9 (`rio` / `acme`)** — UI tint & neutral palette, imported from Gpick screenshots (`src/rgbtab/Plan9.rgb.tsv`, `src/yrgb/theme-Plan9.srgb.yaml`).
   http://nixon-development.com/guis/plan9/
 

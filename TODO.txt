@@ -15,7 +15,7 @@
 
 (E) 2026-10-14 - TODO: make common_env.bash an auto-updated copy, I don't want anything else @dev
 (F) 2026-10-14 - TODO: move Jupyter notebooks to their own submodule repo @dev
-(E) 2026-11-09 - TODO: modernize project, clean up requirements.*; added pyproject.toml @project \
+x 2026-12-19 2026-11-09 modernize project, clean up requirements.*; added pyproject.toml @project \
   the entire setup may need some reconsideration, current source is a TSV derived from X11 rgb.txt type files (src/rgbtab/*.tsv)
 
   The new format to be used on dev hosts is a YAML processed by uc-ymap to generate configuration settings.

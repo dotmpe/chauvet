@@ -91,3 +91,22 @@ chauvet-tk export json src/yrgb/theme-*.srgb.yaml \
 
 Sibling local web UIs (`doc-atlas`, `atlas-simmap`, `x-dashboard-5126`, `nice-plan`) can consume the same generated CSS variables (`--bg`, `--bg-alt`, `--paper`, `--panel`, `--border`, `--border-strong`, `--fg`, `--fg-strong`, `--fg-muted`, `--text`, `--ink`, `--muted`, `--accent`, `--link`, `--ok`, `--warn`, `--err`, `--info`) by setting `data-palette="<id>"` and `data-theme="light"|"dark"` on `<html>`.
 
+## Host Desktop Export (`chauvet-tk export desktop`)
+
+Generate coordinated host X11 / i3wm / dmenu / tmux theme files from any `theme-*.srgb.yaml`:
+
+```bash
+chauvet-tk export desktop src/yrgb/theme-BunsenLabs-boron.srgb.yaml \
+  -o /src/local/conf-mpe+current/etc/chauvet/bl-boron
+```
+
+Each bundle writes 5 files:
+- `palette.xdef` — X11 `#define` palette derived from Layer 1 `rgbtab`
+- `Xresources.theme` — `Color0..Color15`, `i3wm.color00..20`, `i3-nice-gui`, `xmenu`, and `xosview` resources
+- `i3-colors.conf` — `client.*` window rules + `$i3wm_*` variables
+- `dmenu.sh` — `DMENU_NB`/`NF`/`SB`/`SF` and `DMENU_COLOR_ARGS`
+- `tmux-colors.conf` — truecolor tmux status/pane/window styling
+
+Use `--target xresources|i3|dmenu|tmux` and `--polarity light|dark` to render a single target to stdout or a file.
+
+

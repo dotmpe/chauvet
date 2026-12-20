@@ -48,19 +48,6 @@ case "${1:?}" in
 ( @data:yrgb:* )
     ;;
 
-( @dist:themex:* )
-      : "${1##*:}"
-      declare name="${_%.rgb.tsv}" chauvet_dist_themex_recipe_target
-
-      xredo_expand_printf_arr chauvet_dist_themex_recipe_target{_printf,} "$name" &&
-      if [[ ! ${chauvet_dist_themex_recipe_target[*]:+set} ]]; then
-        :failerr "No target group configured for recipe ${1@Q}"
-        return
-      fi &&
-      redo-ifchange "@env:a:chauvet_dist_themex_recipe_target_printf" \
-            "${chauvet_dist_themex_recipe_target[@]}"
-    ;;
-
 ( @env:a:* )
       : "${1#@env:a:}"
       if_ok "$(declare -p "${_:?Array variable name expected}")" &&
@@ -229,84 +216,16 @@ case "${1:?}" in
     ;;
 
 
-( @rgbtxt:sass:all:* )
-      : "${1##*:}"
-      declare name="${_%.rgb.tsv}" rgbtxtsassroot
-      rgbtxtsassroot="$B/rgbtxt:sass:root:${name}"
-      rgbtxtsassall="$B/rgbtxt:sass:all:${name}"
-      redo-ifchange "@rgbtxt:sass:root:${name}" rules/*.sass &&
-      {
-        cat "${rgbtxtsassroot}" &&
-        for ruleset in rules/*.sass
-        do
-          echo "// Source: $ruleset"
-          cat "${ruleset}"
-        done &&
-        echo "// ${name}.sass ex:ft=sass:"
-      } > "${rgbtxtsassall}" &&
-      < "${rgbtxtsassall}" redo-stamp
-      exit
-    ;;
-
-( @rgbtxt:sass:root:* )
-      : "${1##*:}"
-      declare name="${_%.rgb.tsv}" rgbtxt{update,sassroot}
-      rgbtxtupdate="$B/rgbtxt:update:${name:?RGB.txt filename expected}"
-      rgbtxtsassroot="$B/rgbtxt:sass:root:${name}"
-      redo-ifchange \
-        "@rgbtxt:update:${name}" @env:fun:tool/bash/rgb.sh:writeSass &&
-      < "${rgbtxtupdate}" > "${rgbtxtsassroot}" \
-      bash tool/bash/rgb.sh writeSass &&
-      < "${rgbtxtsassroot}" redo-stamp
-      exit
-    ;;
-
 ( @rgbtxt:update:* )
-: about 'Read ...'
+: about 'Normalize palette TSV via chauvettk'
 
       : "${1##*:}"
       declare name="${_%.rgb.tsv}" rgbtxtupdate
       rgbtxtupdate="$B/rgbtxt:update:${name:?RGB.txt filename expected}"
-      redo-ifchange "@rgbtxt:data:${name}" tool/py/rgbtxt.py &&
-      < "${B}/rgbtxt:data:${name}" > "${rgbtxtupdate:?}" \
-        python tool/py/rgbtxt.py - &&
+      redo-ifchange "src/rgbtab/${name}.rgb.tsv" &&
+      python -m chauvettk convert "src/rgbtab/${name}.rgb.tsv" "${rgbtxtupdate:?}" --format rgbtsv &&
       < "${rgbtxtupdate:?}" redo-stamp &&
       redo-ifchange "${rgbtxtupdate:?}"
-    ;;
-
-
-( @sass:shvars:* )
-      : "${1##*:}"
-      declare name="${_%.rgb.tsv}" rgbtxtsassall sassshvars
-      rgbtxtsassall="$B/rgbtxt:sass:all:${name}"
-      sassshvars="$B/sass:shvars:${name}"
-      redo-ifchange "@rgbtxt:sass:all:${name}" &&
-      < "${rgbtxtsassall}" \
-      > "${sassshvars}" \
-        bash tool/bash/sass.sh readShSimpleVars
-      exit
-    ;;
-
-( @sass:tab:* )
-      : "${1##*:}"
-      declare name="${_%.rgb.tsv}" rgbtxtsassall sasstab
-      rgbtxtsassall="$B/rgbtxt:sass:all:${name}"
-      sasstab="$B/sass:tab:${name}"
-      redo-ifchange "@rgbtxt:sass:all:${name}" &&
-      < "${rgbtxtsassall}" > "${sasstab}" \
-        sass_quiet=1 bash tool/bash/sass.sh readTab
-      exit
-    ;;
-
-
-( @sass:themex:* )
-      : "${1##*:}"
-      declare name="${_%.rgb.tsv}" sass{tab,themex}
-      sasstab="$B/sass:tab:${name}"
-      sassthemex="$B/sass:themex:${name}"
-      redo-ifchange "@sass:tab:${name}" &&
-      < "${sasstab}" > "${sassthemex}" bash tool/bash/sass.sh typeThemex
-      exit
     ;;
 
 
@@ -363,15 +282,6 @@ case "${1:?}" in
       declare name="${_%.rgb.tsv}"
 
       redo-ifchange @svg:card:hex:"$name" @svg:card:hls,lab:"$name"
-    ;;
-
-
-( @themex )
-      >&2 themex Chauvet.themex &&
-      < Chauvet.themex/buids/sublime/chauvet256dark.tmTheme \
-        redo-stamp &&
-      redo-ifchange Chauvet.themex/theme.yml
-      exit
     ;;
 
   * ) return ${_E_next:?}

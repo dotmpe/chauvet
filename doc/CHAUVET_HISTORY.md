@@ -34,3 +34,11 @@ selections.
 some old dev notes. Adding more third party, in particular Nord (nordtheme.com)
 as perhaps an inspiration to harmonize BL Boron themes. And also as a very
 well-setup reference project, that has many specific distributables.
+
+[2026-12-19] Revived `chauvet-tk` with pure-Python Lab/OKLab/OKLCH color
+science, WCAG auditing, ramp generation, SVG palette charts, and semantic
+theme validation/export (`css`, `json`, desktop targets). Tuned signature
+`Chauvet OKLCH` (`v1.0.0`, `src/rgbtab/Chauvet-oklch.rgb.tsv`) with 31
+perceptually balanced dark/light swatches where every semantic foreground and
+accent token passes WCAG AA (`>= 4.5`) against paper while preserving legacy
+`Chauvet.rgb.tsv` for compatibility.
