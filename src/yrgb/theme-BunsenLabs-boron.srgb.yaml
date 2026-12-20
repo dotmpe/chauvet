@@ -1,5 +1,13 @@
 ---
 profile: srgb-hex-names
+metadata:
+  id: bl-boron
+  name: BunsenLabs Boron
+  version: 1.0.0
+  author: BunsenLabs Linux
+  description: BunsenLabs Linux Boron terminal and desktop theme
+  defaultPolarity: dark
+  palette: ../rgbtab/BunsenLabs-boron.rgb.tsv
 colors:
   blboron:
     0:   2B454F Dark_blue_grey  
@@ -23,9 +31,59 @@ colors:
     17:  D7E8E8 Silver       foreground
     18:  162022 Bar_bg       bar background
     19:  78CC96 Title_bar_bg title bar background
+    20:  FFFFFF White
+    21:  000000 Black
+    22:  1A2629 Dark_alt_bg
+    23:  253940 Dark_panel
+    24:  314E59 Dark_border
+    25:  8FB0B0 Dark_muted
+    26:  E4EFEF Light_bg
+    27:  EBF4F4 Light_alt_bg
+    28:  F6FAFA Light_paper
+    29:  BFD4D4 Light_border
+    30:  94B4B6 Light_border_strong
+    31:  4F6F73 Light_muted
+    32:  278064 Light_accent
+    33:  9A5230 Light_visited
+    34:  2C8A6B Light_ok
+    35:  9E6233 Light_warn
 
-# TODO: add some tints/shades to fit onto i3wm defaults (0-21) below
 maps:
+  semantic_dark:
+    bg: "#{18}"
+    bg.alt: "#{22}"
+    paper: "#{16}"
+    panel: "#{23}"
+    border: "#{24}"
+    border.strong: "#{8}"
+    fg: "#{17}"
+    fg.strong: "#{15}"
+    fg.muted: "#{25}"
+    accent: "#{10}"
+    link: "#{2}"
+    link.visited: "#{11}"
+    ok: "#{10}"
+    warn: "#{11}"
+    err: "#{9}"
+    info: "#{12}"
+
+  semantic_light:
+    bg: "#{26}"
+    bg.alt: "#{27}"
+    paper: "#{28}"
+    panel: "#{17}"
+    border: "#{29}"
+    border.strong: "#{30}"
+    fg: "#{0}"
+    fg.strong: "#{16}"
+    fg.muted: "#{31}"
+    accent: "#{32}"
+    link: "#{8}"
+    link.visited: "#{33}"
+    ok: "#{34}"
+    warn: "#{35}"
+    err: "#{1}"
+    info: "#{8}"
   i3wm_bar:
     background: "#{21}"
     foreground: "#{20}"

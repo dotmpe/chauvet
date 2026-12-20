@@ -1,3 +1,0 @@
-python3-svgwrite
-python3-colormath
-imagemagick

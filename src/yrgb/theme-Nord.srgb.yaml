@@ -1,31 +1,82 @@
 ---
 profile: srgb-hex-names
 metadata:
+  id: nord
+  name: Nord
   version: 2.0.0
   author: Arctic Ice Studio (nordtheme.com)
-  name: Nord
-  description: An arctic, north-bluish color palette
-  baseColor: dark
-  colorSpaceName: sRGB
+  description: An arctic, north-bluish color theme
+  defaultPolarity: dark
+  palette: ../rgbtab/Nord.rgb.tsv
 colors:
   Nord: # hex name dec
     # Polar night (dark backgrounds)
-    - 2E3440 nord0 46 52 64 8
-    - 3B4252 nord1 59 66 82 20
-    - 434C5E nord2 67 76 94 29
-    - 4C566A nord3 76 86 106 39
+    0: 2E3440 nord0 46 52 64 8
+    1: 3B4252 nord1 59 66 82 20
+    2: 434C5E nord2 67 76 94 29
+    3: 4C566A nord3 76 86 106 39
     # Snow Storm (light foregrounds)
-    - D8DEE9 nord4 216 222 233 189
-    - E5E9F0 nord5 229 233 240 202
-    - ECEFF4 nord6 236 239 244 209
+    4: D8DEE9 nord4 216 222 233 189
+    5: E5E9F0 nord5 229 233 240 202
+    6: ECEFF4 nord6 236 239 244 209
     # Frost (blue/cyan accents)
-    - 8FBCBB nord7 143 188 187 117
-    - 88C0D0 nord8 136 192 208 111
-    - 81A1C1 nord9 129 161 193 100
-    - 5E81AC nord10 94 129 172 52
+    7: 8FBCBB nord7 143 188 187 117
+    8: 88C0D0 nord8 136 192 208 111
+    9: 81A1C1 nord9 129 161 193 100
+    10: 5E81AC nord10 94 129 172 52
     # Aurora (warm accents)
-    - BF616A nord11 191 97 106 145
-    - D08770 nord12 208 135 112 166
-    - EBCB8B nord13 235 203 139 202
-    - A3BE8C nord14 163 190 140 135
-    - B48EAD nord15 180 142 173 143
+    11: BF616A nord11 191 97 106 145
+    12: D08770 nord12 208 135 112 166
+    13: EBCB8B nord13 235 203 139 202
+    14: A3BE8C nord14 163 190 140 135
+    15: B48EAD nord15 180 142 173 143
+    # Derived elevation & light-legibility tokens
+    16: 323846 Dark_alt_bg
+    17: 5C677D Dark_border_strong
+    18: A6B3C8 Dark_muted
+    19: F1F4F8 Light_alt_bg
+    20: FAFBFD Light_paper
+    21: C2CBD9 Light_border_strong
+    22: 5E687B Light_muted
+    23: 4A6E98 Light_link
+    24: 7E5B78 Light_visited
+    25: 5B7A47 Light_ok
+    26: 8F6A24 Light_warn
+    27: B04E58 Light_err
+
+maps:
+  semantic_dark:
+    bg: "#{0}"
+    bg.alt: "#{16}"
+    paper: "#{1}"
+    panel: "#{2}"
+    border: "#{3}"
+    border.strong: "#{17}"
+    fg: "#{4}"
+    fg.strong: "#{6}"
+    fg.muted: "#{18}"
+    accent: "#{8}"
+    link: "#{8}"
+    link.visited: "#{15}"
+    ok: "#{14}"
+    warn: "#{13}"
+    err: "#{11}"
+    info: "#{9}"
+
+  semantic_light:
+    bg: "#{6}"
+    bg.alt: "#{19}"
+    paper: "#{20}"
+    panel: "#{5}"
+    border: "#{4}"
+    border.strong: "#{21}"
+    fg: "#{3}"
+    fg.strong: "#{0}"
+    fg.muted: "#{22}"
+    accent: "#{10}"
+    link: "#{23}"
+    link.visited: "#{24}"
+    ok: "#{25}"
+    warn: "#{26}"
+    err: "#{27}"
+    info: "#{23}"

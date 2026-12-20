@@ -1,30 +1,89 @@
 ---
 profile: srgb-hex-names
 metadata:
+  id: plan9
+  name: Plan 9
   version: 1.0.0
   author: Bell Labs (Plan 9 / rio), picked via Gpick
-  name: Plan 9
-  description: Plan 9 rio/acme UI color palette (neutrals + 12 tint colors)
-  baseColor: light
-  colorSpaceName: sRGB
+  description: Plan 9 rio/acme UI theme (light native + dark counterpart)
+  defaultPolarity: light
+  palette: ../rgbtab/Plan9.rgb.tsv
 colors:
   Plan9: # hex name dec
     # Neutrals
-    - 000000 Black              0   0   0
-    - 454545 DarkGrey          69  69  69
-    - 757575 MediumGrey       117 117 117
-    - 9A9A9A Grey             154 154 154
-    - FFFFFF White            255 255 255
+    0: 000000 Black 0 0 0
+    1: 454545 DarkGrey 69 69 69
+    2: 757575 MediumGrey 117 117 117
+    3: 9A9A9A Grey 154 154 154
+    4: FFFFFF White 255 255 255
     # Window chrome & tint colors
-    - 9EEFEF LightCyan        158 239 239
-    - 51A2A2 Sea               81 162 162
-    - EFEF9E Parchment        239 239 158
-    - 9A9A4D Khaki            154 154  77
-    - 00AAFF Azure              0 170 255
-    - 008ACF WaterBlue          0 138 207
-    - 8A8ACF Periwinkle       138 138 207
-    - 0000FF PrimaryBlue        0   0 255
-    - FFAAAA DustyPink        255 170 170
-    - BA5D5D LightMaroon      186  93  93
-    - AAFFAA LightPastelGreen 170 255 170
-    - 458A45 LightForestGreen  69 138  69
+    5: 9EEFEF LightCyan 158 239 239
+    6: 51A2A2 Sea 81 162 162
+    7: EFEF9E Parchment 239 239 158
+    8: 9A9A4D Khaki 154 154 77
+    9: 00AAFF Azure 0 170 255
+    10: 008ACF WaterBlue 0 138 207
+    11: 8A8ACF Periwinkle 138 138 207
+    12: 0000FF PrimaryBlue 0 0 255
+    13: FFAAAA DustyPink 255 170 170
+    14: BA5D5D LightMaroon 186 93 93
+    15: AAFFAA LightPastelGreen 170 255 170
+    16: 458A45 LightForestGreen 69 138 69
+    # Derived light surfaces/inks
+    17: E8E8C8 Light_bg
+    18: FCFCEB Light_paper
+    19: 222222 Light_fg
+    20: 595959 Light_muted
+    21: 367A7A Light_accent
+    22: 00699E Light_link
+    23: 6363A6 Light_visited
+    24: 356E35 Light_ok
+    25: 767628 Light_warn
+    26: A64444 Light_err
+    # Derived dark counterpart
+    27: 1C2424 Dark_bg
+    28: 222C2C Dark_alt_bg
+    29: 273333 Dark_paper
+    30: 1F2A2A Dark_panel
+    31: 3E5454 Dark_border
+    32: E6ECEC Dark_fg
+    33: 9EB3B3 Dark_muted
+    34: 66CCFF Dark_link
+    35: B0B0EE Dark_visited
+
+maps:
+  semantic_light:
+    bg: "#{17}"
+    bg.alt: "#{7}"
+    paper: "#{18}"
+    panel: "#{5}"
+    border: "#{3}"
+    border.strong: "#{6}"
+    fg: "#{19}"
+    fg.strong: "#{0}"
+    fg.muted: "#{20}"
+    accent: "#{21}"
+    link: "#{22}"
+    link.visited: "#{23}"
+    ok: "#{24}"
+    warn: "#{25}"
+    err: "#{26}"
+    info: "#{22}"
+
+  semantic_dark:
+    bg: "#{27}"
+    bg.alt: "#{28}"
+    paper: "#{29}"
+    panel: "#{30}"
+    border: "#{31}"
+    border.strong: "#{6}"
+    fg: "#{32}"
+    fg.strong: "#{4}"
+    fg.muted: "#{33}"
+    accent: "#{5}"
+    link: "#{34}"
+    link.visited: "#{35}"
+    ok: "#{15}"
+    warn: "#{7}"
+    err: "#{13}"
+    info: "#{5}"

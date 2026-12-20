@@ -16,8 +16,15 @@ from .audit import (
     resolve_background,
 )
 from .chart import CHART_METRICS, rasterize_svg_to_png, render_svg_chart
+from .export import render_css_theme_bundle, render_web_manifest_json
 from .rgbtxt import SWATCH_FORMATS, dump_swatch_set, load_swatch_set
 from .swatch import SwatchError, render_summary
+from .theme import (
+    POLARITIES,
+    load_theme,
+    render_theme_summary,
+    validate_theme,
+)
 
 __appname__ = "chauvet-tk"
 __version__ = "0.0.0-dev"
@@ -110,6 +117,50 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     ramp.add_argument("--name", help="output SwatchSet name")
     ramp.add_argument("-o", "--output", default="-", help="output path or '-' for stdout")
     _add_format(ramp, "output format (default: text summary on '-')")
+
+    theme = sub.add_parser("theme", help="inspect, validate, or export two-layer semantic themes")
+    theme_sub = theme.add_subparsers(dest="theme_command", required=True)
+
+    t_show = theme_sub.add_parser("show", help="print semantic tokens and paper contrast")
+    t_show.add_argument("file", help="path to theme-*.srgb.yaml")
+    t_show.add_argument(
+        "--polarity",
+        choices=(*POLARITIES, "both"),
+        default="both",
+        help="polarity to display (default: both)",
+    )
+    t_show.add_argument("--json", action="store_true", help="emit JSON object")
+
+    t_val = theme_sub.add_parser("validate", help="validate theme schema, palette link, and contrast")
+    t_val.add_argument("files", nargs="+", help="one or more theme-*.srgb.yaml files")
+    t_val.add_argument(
+        "--min-contrast",
+        type=float,
+        default=4.5,
+        help="minimum WCAG contrast ratio for fg and fg.strong vs paper (default: 4.5)",
+    )
+    t_val.add_argument(
+        "--no-palette-check",
+        action="store_true",
+        help="skip checking metadata.palette file existence/load",
+    )
+
+    t_conv = theme_sub.add_parser("convert", help="export one theme polarity to a swatch format")
+    t_conv.add_argument("infile", help="path to theme-*.srgb.yaml")
+    t_conv.add_argument("outfile", help="output path or '-' for stdout")
+    t_conv.add_argument("--polarity", choices=POLARITIES, required=True, help="polarity to export")
+    _add_format(t_conv, "output format (default: text summary on '-')")
+
+    export = sub.add_parser("export", help="export multi-theme bundles for web UIs")
+    export_sub = export.add_subparsers(dest="export_command", required=True)
+
+    e_css = export_sub.add_parser("css", help="generate [data-palette] CSS custom properties")
+    e_css.add_argument("files", nargs="+", help="one or more theme-*.srgb.yaml files")
+    e_css.add_argument("-o", "--output", default="-", help="output CSS path or '-' for stdout")
+
+    e_json = export_sub.add_parser("json", help="generate web theme + realm-accent JSON manifest")
+    e_json.add_argument("files", nargs="+", help="one or more theme-*.srgb.yaml files")
+    e_json.add_argument("-o", "--output", default="-", help="output JSON path or '-' for stdout")
 
     return parser.parse_args(argv)
 
@@ -217,7 +268,73 @@ def _dispatch(args: argparse.Namespace) -> None:
         )
         dump_swatch_set(ramp_doc, args.output, fmt=args.format)
         return
+    if args.command == "theme":
+        _dispatch_theme(args)
+        return
+    if args.command == "export":
+        _dispatch_export(args)
+        return
     raise SwatchError(f"unknown command {args.command}")
+
+
+def _dispatch_theme(args: argparse.Namespace) -> None:
+    if args.theme_command == "show":
+        theme_obj = load_theme(args.file)
+        if args.json:
+            payload = theme_obj.to_dict()
+            if args.polarity == "light":
+                payload.pop("dark", None)
+            elif args.polarity == "dark":
+                payload.pop("light", None)
+            sys.stdout.write(json.dumps(payload, indent=2) + "\n")
+        else:
+            sys.stdout.write(render_theme_summary(theme_obj, polarity=args.polarity))
+        return
+    if args.theme_command == "validate":
+        all_errors: list[str] = []
+        for path in args.files:
+            theme_obj = load_theme(path)
+            errs = validate_theme(
+                theme_obj,
+                check_palette=not args.no_palette_check,
+                min_fg_contrast=args.min_contrast,
+            )
+            if errs:
+                all_errors.extend(errs)
+            else:
+                sys.stdout.write(f"OK: {path} ({theme_obj.id})\n")
+        if all_errors:
+            raise SwatchError("\n".join(all_errors))
+        return
+    if args.theme_command == "convert":
+        theme_obj = load_theme(args.infile)
+        pal = theme_obj.palette(args.polarity)
+        swatches = pal.to_swatch_set(
+            name=f"{theme_obj.name} ({args.polarity})",
+            version=theme_obj.version,
+            author=theme_obj.author,
+            description=theme_obj.description,
+        )
+        dump_swatch_set(swatches, args.outfile, fmt=args.format)
+        return
+    raise SwatchError(f"unknown theme command {args.theme_command}")
+
+
+def _dispatch_export(args: argparse.Namespace) -> None:
+    themes = [load_theme(path) for path in args.files]
+    if args.export_command == "css":
+        payload = render_css_theme_bundle(themes)
+    elif args.export_command == "json":
+        payload = render_web_manifest_json(themes)
+    else:
+        raise SwatchError(f"unknown export command {args.export_command}")
+
+    if args.output == "-":
+        sys.stdout.write(payload)
+        return
+    out_path = Path(args.output)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(payload, encoding="utf-8")
 
 
 if __name__ == "__main__":
