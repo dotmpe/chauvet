@@ -60,6 +60,9 @@ python3 -m venv .local/chauvet-dev-venv
 .local/chauvet-dev-venv/bin/chauvet-tk theme validate src/yrgb/theme-*.srgb.yaml
 .local/chauvet-dev-venv/bin/chauvet-tk export css src/yrgb/theme-*.srgb.yaml -o /tmp/chauvet_themes.css
 .local/chauvet-dev-venv/bin/chauvet-tk export desktop src/yrgb/theme-Chauvet.srgb.yaml --polarity both -o /tmp/chauvet-desktop
+# Single target (e.g. dual-polarity Vim colorscheme or Airline theme)
+.local/chauvet-dev-venv/bin/chauvet-tk export desktop src/yrgb/theme-Chauvet.srgb.yaml --target vim -o /tmp/chauvet.vim
+.local/chauvet-dev-venv/bin/chauvet-tk export desktop src/yrgb/theme-Chauvet.srgb.yaml --target vim-airline -o /tmp/airline-chauvet.vim
 
 # Run tests
 .local/chauvet-dev-venv/bin/pytest -q tool/py/tests/

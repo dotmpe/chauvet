@@ -132,8 +132,10 @@ conf-mpe+current/etc/chauvet/
       conky-colors.lua
       colors.sh
       rofi-colors.rasi
+      vim-colors.vim
+      vim-airline.vim
     light/
-      ... (same 7 files)
+      ... (same 11 files)
 ```
 
 | Generated File | Consumer & Mechanism | Notes |
@@ -142,11 +144,13 @@ conf-mpe+current/etc/chauvet/
 | `Xresources.theme` | `Xresources`, `xterm`, `urxvt`, `i3wm.*`, `i3-nice-gui`, `xmenu`, `xosview` | `Color0..15`, `*.foreground`/`*.background`, `XTerm*Foreground`/`Background`, app resources |
 | `i3-colors.conf` | `i3` (`include ~/.conf/etc/chauvet/current/i3-colors.conf`) | Flat literal-hex `$theme_*`, `$i3wm_*`, `$i3wm_bar_*`, and `client.*` rules (non-recursive `set` safe) |
 | `dmenu.sh` | `dmenu_run` / `etc/chauvet/dmenu-run.sh` wrapper | Exports `DMENU_NB`, `DMENU_NF`, `DMENU_SB`, `DMENU_SF`, `DMENU_COLOR_ARGS` |
-| `tmux-colors.conf` | `tmux` (`source-file .../current/tmux-colors.conf`) | Truecolor `status-style`, `message-style`, pane border, and window status rules |
+| `tmux-colors.conf` | `tmux` (`source-file .../current/tmux-colors.conf`) | `@chauvet_*` semantic vars, `@c_*` legacy compat vars, and truecolor UI/pane/status styles |
 | `pywal.json` | `wal -n --theme` / Pywalfox | `special` (`background`, `foreground`, `cursor`) + `colors.color0..color15` |
 | `conky-colors.lua` | Conky Lua configs (`dofile`) | Semantic tokens + `default_color`, `own_window_colour`, `color0..color9` (hex without `#`) |
 | `colors.sh` | POSIX shell scripts (`i3status/render.sh`, `i3blocks/*`) | Exports `CHAUVET_*` variables for all 16 semantic tokens + contrast helpers |
 | `rofi-colors.rasi` | Rofi layout themes (`etc/rofi/{launcher,window,bar}.rasi`) | Exports `c-` prefixed custom properties imported via `@import` |
+| `vim-colors.vim` | Vim / Neovim (`source .../current/vim-colors.vim` or drop-in `colors/`) | Dual-polarity truecolor + OKLab xterm-256 fallback, `$VIM_THEME_BG` transparency toggle, diagnostics/ALE, `:terminal` ANSI |
+| `vim-airline.vim` | `vim-airline` (`autoload/airline/themes/`) | Dual-polarity `[guifg, guibg, ctermfg, ctermbg]` palette for `normal`, `insert`, `visual`, `replace`, `inactive`, `tabline` |
 
 ### Host Switching & Polarity Control (`apply-theme.sh`)
 

@@ -4,14 +4,14 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "chauvettk"
-version = "0.0.0-dev"
+dynamic = ["version"]
 description = "Chauvet color theme toolkit"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "B. van Berkum <dev@dotmpe.com>" }]
 dependencies = [
-  "user-conf-ymap>=0.0.1-dev"
+  "user-conf-ymap>=0.0.1.dev0"
 ]
 
 [project.optional-dependencies]
@@ -19,6 +19,9 @@ dev = ["pytest", "ruff"]
 
 [project.scripts]
 chauvet-tk = "chauvettk.cli:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "chauvettk.__version__" }
 
 [tool.setuptools.packages.find]
 where = ["tool/py"]

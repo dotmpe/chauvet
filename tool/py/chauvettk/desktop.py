@@ -1,11 +1,11 @@
-"""Host desktop configuration exporters (Xresources, i3wm, dmenu, tmux, pywal, conky, shell, rofi)."""
+"""Host desktop configuration exporters (Xresources, i3wm, dmenu, tmux, pywal, conky, shell, rofi, vim)."""
 
 from __future__ import annotations
 
 import json
 from pathlib import Path
 
-from .color import best_text_color, oklch_to_rgb24, rgb24_to_oklch
+from .color import best_text_color, oklch_to_rgb24, rgb24_to_oklch, rgb24_to_xterm256
 from .formats import dumps_xdef
 from .rgbtxt import load_swatch_set
 from .swatch import SwatchError
@@ -20,6 +20,8 @@ DESKTOP_TARGETS: tuple[str, ...] = (
     "conky",
     "shell",
     "rofi",
+    "vim",
+    "vim-airline",
 )
 
 
@@ -167,58 +169,62 @@ def render_xresources_theme(theme: SemanticTheme, *, polarity: str | None = None
         f"XMenu.separatorColor: {t['border']}",
         f"XMenu.borderColor: {t['border.strong']}",
         "",
-        "! xosview",
-        f"XOsview*foreground: {t['fg']}",
-        f"XOsview*background: {t['bg']}",
-        f"xosview*foreground: {t['fg']}",
-        f"xosview*background: {t['bg']}",
-        f"xosview/blboron/auxiliary.foreground: {t['fg']}",
-        f"xosview/blboron/auxiliary.background: {t['bg']}",
-        f"xosview*meterLabelColor: {t['accent']}",
-        f"xosview*loadProcColor: {t['ok']}",
-        f"xosview*loadWarnColor: {t['warn']}",
-        f"xosview*loadCritColor: {t['err']}",
-        f"xosview*loadIdleColor: {t['bg.alt']}",
-        f"xosview*cpuUserColor: {t['warn']}",
-        f"xosview*cpuSystemColor: {t['err']}",
-        f"xosview*cpuWaitColor: {t['fg.muted']}",
-        f"xosview*cpuFreeColor: {t['bg.alt']}",
-        f"xosview*memUsedColor: {t['warn']}",
-        f"xosview*memBufferColor: {t['fg.muted']}",
-        f"xosview*memCacheColor: {t['fg']}",
-        f"xosview*memFreeColor: {t['ok']}",
-        f"xosview*memSlabColor: {t['info']}",
-        f"xosview*swapUsedColor: {t['accent']}",
-        f"xosview*swapFreeColor: {t['bg.alt']}",
-        f"xosview*pageInColor: {t['ok']}",
-        f"xosview*pageOutColor: {t['info']}",
-        f"xosview*pageIdleColor: {t['bg.alt']}",
-        f"xosview*netInColor: {t['warn']}",
-        f"xosview*netOutColor: {t['info']}",
-        f"xosview*netBackground: {t['bg.alt']}",
-        f"xosview*intOnColor: {t['err']}",
-        f"xosview*intOffColor: {t['ok']}",
-        f"xosview*intBackground: {t['bg.alt']}",
-        f"xosview*irqrateUsedColor: {t['info']}",
-        f"xosview*irqrateIdleColor: {t['bg.alt']}",
-        f"xosview*lmstempActColor: {t['accent']}",
-        f"xosview*lmstempHighColor: {t['err']}",
-        f"xosview*lmstempIdleColor: {t['bg.alt']}",
-        f"xosview*acpitempActColor: {t['accent']}",
-        f"xosview*acpitempHighColor: {t['err']}",
-        f"xosview*acpitempIdleColor: {t['bg.alt']}",
-        f"xosview*coretempActColor: {t['accent']}",
-        f"xosview*coretempHighColor: {t['err']}",
-        f"xosview*coretempIdleColor: {t['bg.alt']}",
-        f"xosview*PoorQualityColor: {t['err']}",
-        f"xosview*FairQualityColor: {t['warn']}",
-        f"xosview*GoodQualityColor: {t['ok']}",
-        f"xosview*wirelessUsedColor: {t['info']}",
-        f"xosview*diskInColor: {t['warn']}",
-        f"xosview*diskOutColor: {t['ok']}",
-        f"xosview*diskIdleColor: {t['bg.alt']}",
-        f"xosview*diskWriteColor: {t['err']}",
-        f"xosview*diskReadColor: {t['info']}",
+        "! xosview (XOsview* matches any -name instance; xosview* overrides app-defaults)",
+    ])
+    xosview_resources = (
+        ("foreground", t["fg"]),
+        ("background", t["bg"]),
+        ("meterLabelColor", t["accent"]),
+        ("loadProcColor", t["ok"]),
+        ("loadWarnColor", t["warn"]),
+        ("loadCritColor", t["err"]),
+        ("loadIdleColor", t["bg.alt"]),
+        ("cpuUserColor", t["warn"]),
+        ("cpuSystemColor", t["err"]),
+        ("cpuWaitColor", t["fg.muted"]),
+        ("cpuFreeColor", t["bg.alt"]),
+        ("memUsedColor", t["warn"]),
+        ("memBufferColor", t["fg.muted"]),
+        ("memCacheColor", t["fg"]),
+        ("memFreeColor", t["ok"]),
+        ("memSlabColor", t["info"]),
+        ("swapUsedColor", t["accent"]),
+        ("swapFreeColor", t["bg.alt"]),
+        ("pageInColor", t["ok"]),
+        ("pageOutColor", t["info"]),
+        ("pageIdleColor", t["bg.alt"]),
+        ("netInColor", t["warn"]),
+        ("netOutColor", t["info"]),
+        ("netBackground", t["bg.alt"]),
+        ("intOnColor", t["err"]),
+        ("intOffColor", t["ok"]),
+        ("intBackground", t["bg.alt"]),
+        ("irqrateUsedColor", t["info"]),
+        ("irqrateIdleColor", t["bg.alt"]),
+        ("lmstempActColor", t["accent"]),
+        ("lmstempHighColor", t["err"]),
+        ("lmstempIdleColor", t["bg.alt"]),
+        ("acpitempActColor", t["accent"]),
+        ("acpitempHighColor", t["err"]),
+        ("acpitempIdleColor", t["bg.alt"]),
+        ("coretempActColor", t["accent"]),
+        ("coretempHighColor", t["err"]),
+        ("coretempIdleColor", t["bg.alt"]),
+        ("PoorQualityColor", t["err"]),
+        ("FairQualityColor", t["warn"]),
+        ("GoodQualityColor", t["ok"]),
+        ("wirelessUsedColor", t["info"]),
+        ("diskInColor", t["warn"]),
+        ("diskOutColor", t["ok"]),
+        ("diskIdleColor", t["bg.alt"]),
+        ("diskWriteColor", t["err"]),
+        ("diskReadColor", t["info"]),
+    )
+    for key, val in xosview_resources:
+        lines.append(f"XOsview*{key}: {val}")
+    for key, val in xosview_resources:
+        lines.append(f"xosview*{key}: {val}")
+    lines.extend([
         "",
         "! dmenu (for xresources-patched dmenu; stock dmenu uses dmenu.sh)",
         f"dmenu.background: {t['paper']}",
@@ -226,34 +232,31 @@ def render_xresources_theme(theme: SemanticTheme, *, polarity: str | None = None
         f"dmenu.selbackground: {t['accent']}",
         f"dmenu.selforeground: {on_accent}",
         "",
-        "! xclock",
-        f"xclock*foreground: {t['link']}",
-        f"xclock*background: {t['paper']}",
-        f"xclock*hands: {t['link']}",
-        f"xclock*highlight: {t['err']}",
-        f"xclock*hourColor: {t['accent']}",
-        f"xclock*minuteColor: {t['accent']}",
-        f"xclock*secondColor: {t['warn']}",
-        f"xclock*minorColor: {t['paper']}",
-        f"xclock*majorColor: {t['fg']}",
-        f"xclock/bl/analog*foreground: {t['link']}",
-        f"xclock/bl/analog*background: {t['paper']}",
-        f"xclock/bl/analog*hands: {t['link']}",
-        f"xclock/bl/analog*highlight: {t['err']}",
-        f"xclock/bl/analog*hourColor: {t['accent']}",
-        f"xclock/bl/analog*minuteColor: {t['accent']}",
-        f"xclock/bl/analog*secondColor: {t['warn']}",
-        f"xclock/bl/analog*minorColor: {t['paper']}",
-        f"xclock/bl/analog*majorColor: {t['fg']}",
-        f"xclock/bl/digital*foreground: {t['link']}",
-        f"xclock/bl/digital*background: {t['paper']}",
+        "! xclock (XClock* matches any -name instance; xclock* overrides app-defaults)",
+    ])
+    xclock_resources = (
+        ("foreground", t["link"]),
+        ("background", t["paper"]),
+        ("hands", t["link"]),
+        ("highlight", t["err"]),
+        ("hourColor", t["accent"]),
+        ("minuteColor", t["accent"]),
+        ("secondColor", t["warn"]),
+        ("minorColor", t["paper"]),
+        ("majorColor", t["fg"]),
+    )
+    for key, val in xclock_resources:
+        lines.append(f"XClock*{key}: {val}")
+    for key, val in xclock_resources:
+        lines.append(f"xclock*{key}: {val}")
+    lines.extend([
         "",
         "! oclock",
         f"oclock*background: {t['paper']}",
         f"oclock*BorderColor: {t['border']}",
-        f"oclock*hour: {t['link']}",
+        f"oclock*hour: {t['warn']}",
         f"oclock*minute: {t['accent']}",
-        f"oclock*jewel: {t['warn']}",
+        f"oclock*jewel: {t['link']}",
         "",
         "! xload",
         f"xload*hl: {t['fg.muted']}",
@@ -270,8 +273,6 @@ def render_xresources_theme(theme: SemanticTheme, *, polarity: str | None = None
         "! xlogo",
         f"XLogo*foreground: {t['accent']}",
         f"XLogo*background: {t['paper']}",
-        f"XLogo/BL*foreground: {t['accent']}",
-        f"XLogo/BL*background: {t['paper']}",
         "",
         "! oneko",
         f"oneko*foreground: {t['accent']}",
@@ -367,28 +368,57 @@ def render_dmenu_env(theme: SemanticTheme, *, polarity: str | None = None) -> st
 
 
 def render_tmux_colors(theme: SemanticTheme, *, polarity: str | None = None) -> str:
-    """Render truecolor tmux status and pane border styling."""
+    """Render a truecolor tmux theme snippet with @chauvet_* and @c_* compatibility vars."""
     pol = polarity or theme.default_polarity
     pal = theme.palette(pol)
     t = pal.tokens
     on_accent = best_text_color(pal.rgb("accent"))
+    on_warn = best_text_color(pal.rgb("warn"))
+    on_err = best_text_color(pal.rgb("err"))
 
     lines = [
         f"# Generated by chauvet-tk export desktop ({theme.id} / {pol})",
         f"# Theme: {theme.name} v{theme.version}",
         "",
+        "# Semantic theme options (for custom statuslines / Powerline scripts)",
+    ]
+    for tok, hx in t.items():
+        var_name = "@chauvet_" + tok.replace(".", "_")
+        lines.append(f'set -g {var_name} "{hx}"')
+    lines.extend([
+        f'set -g @chauvet_on_accent "{on_accent}"',
+        f'set -g @chauvet_on_warn "{on_warn}"',
+        f'set -g @chauvet_on_err "{on_err}"',
+        "",
+        "# Compatibility options (consumed by chauvet-tmux / legacy status scripts)",
+        f'set -g @c_bg "bg={t["bg"]}"',
+        f'set -g @c_dark "fg={t["border.strong"]}"',
+        f'set -g @c_normal "fg={t["fg.muted"]}"',
+        f'set -g @c_light "fg={t["fg"]}"',
+        f'set -g @c_ok "fg={t["ok"]}"',
+        f'set -g @c_fail "fg={t["warn"]}"',
+        f'set -g @c_error "fg={t["err"]}"',
+        f'set -g @c_abnormal "fg={t["link.visited"]}"',
+        f'set -g @c_degraded "fg={t["accent"]}"',
+        f'set -g @c_critical "fg={t["err"]}"',
+        "",
+        "# Core tmux UI styles",
         f'set -g status-style "bg={t["bg"]},fg={t["fg"]}"',
         f'set -g message-style "bg={t["panel"]},fg={t["fg.strong"]}"',
         f'set -g message-command-style "bg={t["bg.alt"]},fg={t["accent"]}"',
+        f'set -g mode-style "bg={t["warn"]},fg={on_warn}"',
+        f'set -g display-panes-active-colour "{t["warn"]}"',
+        f'set -g display-panes-colour "{t["ok"]}"',
+        f'set -g clock-mode-colour "{t["accent"]}"',
         f'set -g pane-border-style "fg={t["border"]}"',
         f'set -g pane-active-border-style "fg={t["accent"]}"',
         f'setw -g window-status-style "bg={t["bg"]},fg={t["fg.muted"]}"',
         f'setw -g window-status-current-style "bg={t["accent"]},fg={on_accent},bold"',
         f'setw -g window-status-activity-style "bg={t["bg.alt"]},fg={t["warn"]}"',
-        f'setw -g window-status-bell-style "bg={t["err"]},fg={best_text_color(pal.rgb("err"))},bold"',
+        f'setw -g window-status-bell-style "bg={t["err"]},fg={on_err},bold"',
         "",
         "# ex:ft=tmux:",
-    ]
+    ])
     return "\n".join(lines) + "\n"
 
 
@@ -534,13 +564,261 @@ def render_rofi_rasi(theme: SemanticTheme, *, polarity: str | None = None) -> st
     return "\n".join(lines) + "\n"
 
 
+def _vim_hi(
+    group: str,
+    *,
+    fg: str | None = None,
+    bg: str | None = None,
+    attr: str | None = None,
+) -> str:
+    parts = [f"hi {group}"]
+    if fg == "NONE":
+        parts.extend(["guifg=NONE", "ctermfg=NONE"])
+    elif fg is not None:
+        parts.extend([f"guifg={fg}", f"ctermfg={rgb24_to_xterm256(_hex_rgb(fg))}"])
+    if bg == "NONE":
+        parts.extend(["guibg=NONE", "ctermbg=NONE"])
+    elif bg is not None:
+        parts.extend([f"guibg={bg}", f"ctermbg={rgb24_to_xterm256(_hex_rgb(bg))}"])
+    if attr is not None:
+        parts.extend([f"gui={attr}", f"cterm={attr}"])
+    return " ".join(parts)
+
+
+def _vim_palette_block(theme: SemanticTheme, pol: str) -> list[str]:
+    pal = theme.palette(pol)
+    t = pal.tokens
+    ansi = _derive_ansi16(theme, pal)
+    on_accent = best_text_color(pal.rgb("accent"))
+    on_warn = best_text_color(pal.rgb("warn"))
+    on_err = best_text_color(pal.rgb("err"))
+    on_ok = best_text_color(pal.rgb("ok"))
+    on_info = best_text_color(pal.rgb("info"))
+
+    out = [
+        "  if s:bg_enabled",
+        f"    {_vim_hi('Normal', fg=t['fg'], bg=t['paper'])}",
+        f"    {_vim_hi('LineNr', fg=t['border.strong'], bg=t['bg.alt'], attr='NONE')}",
+        f"    {_vim_hi('NonText', fg=t['border.strong'], bg=t['paper'])}",
+        f"    {_vim_hi('EndOfBuffer', fg=t['border'], bg=t['paper'])}",
+        f"    {_vim_hi('SignColumn', fg=t['fg.muted'], bg=t['bg.alt'])}",
+        f"    {_vim_hi('FoldColumn', fg=t['accent'], bg=t['bg.alt'])}",
+        "  else",
+        f"    {_vim_hi('Normal', fg=t['fg'], bg='NONE')}",
+        f"    {_vim_hi('LineNr', fg=t['border.strong'], bg='NONE', attr='NONE')}",
+        f"    {_vim_hi('NonText', fg=t['border.strong'], bg='NONE')}",
+        f"    {_vim_hi('EndOfBuffer', fg=t['border'], bg='NONE')}",
+        f"    {_vim_hi('SignColumn', fg=t['fg.muted'], bg='NONE')}",
+        f"    {_vim_hi('FoldColumn', fg=t['accent'], bg='NONE')}",
+        "  endif",
+        "",
+        '  " Core UI',
+        f"  {_vim_hi('CursorLine', bg=t['bg.alt'], attr='NONE')}",
+        f"  {_vim_hi('CursorColumn', bg=t['bg.alt'], attr='NONE')}",
+        f"  {_vim_hi('ColorColumn', bg=t['panel'])}",
+        f"  {_vim_hi('CursorLineNr', fg=t['warn'], bg=t['bg.alt'], attr='bold')}",
+        f"  {_vim_hi('VertSplit', fg=t['border'], bg=t['bg'], attr='NONE')}",
+        f"  {_vim_hi('StatusLine', fg=t['fg'], bg=t['panel'], attr='NONE')}",
+        f"  {_vim_hi('StatusLineNC', fg=t['fg.muted'], bg=t['bg.alt'], attr='NONE')}",
+        f"  {_vim_hi('TabLine', fg=t['fg.muted'], bg=t['bg.alt'], attr='NONE')}",
+        f"  {_vim_hi('TabLineFill', fg=t['fg.muted'], bg=t['bg'], attr='NONE')}",
+        f"  {_vim_hi('TabLineSel', fg=on_accent, bg=t['accent'], attr='bold')}",
+        f"  {_vim_hi('Pmenu', fg=t['fg'], bg=t['panel'])}",
+        f"  {_vim_hi('PmenuSel', fg=on_accent, bg=t['accent'], attr='bold')}",
+        f"  {_vim_hi('PmenuSbar', bg=t['bg.alt'])}",
+        f"  {_vim_hi('PmenuThumb', bg=t['border.strong'])}",
+        f"  {_vim_hi('Visual', fg=t['fg.strong'], bg=t['panel'])}",
+        f"  {_vim_hi('VisualNOS', fg=t['fg.strong'], bg=t['panel'])}",
+        f"  {_vim_hi('Search', fg=on_warn, bg=t['warn'])}",
+        f"  {_vim_hi('IncSearch', fg=on_accent, bg=t['accent'], attr='bold')}",
+        f"  {_vim_hi('MatchParen', fg=on_warn, bg=t['warn'], attr='bold')}",
+        f"  {_vim_hi('Folded', fg=t['fg.muted'], bg=t['panel'])}",
+        f"  {_vim_hi('Title', fg=t['accent'], attr='bold')}",
+        f"  {_vim_hi('Directory', fg=t['link'])}",
+        f"  {_vim_hi('SpecialKey', fg=t['border.strong'])}",
+        f"  {_vim_hi('MoreMsg', fg=t['ok'])}",
+        f"  {_vim_hi('Question', fg=t['ok'])}",
+        f"  {_vim_hi('WarningMsg', fg=t['warn'])}",
+        f"  {_vim_hi('ErrorMsg', fg=on_err, bg=t['err'])}",
+        f"  {_vim_hi('Underlined', fg=t['link'], attr='underline')}",
+        "",
+        '  " Syntax',
+        f"  {_vim_hi('Comment', fg=t['fg.muted'], attr='italic')}",
+        f"  {_vim_hi('Todo', fg=t['accent'], bg='NONE', attr='reverse')}",
+        f"  {_vim_hi('Constant', fg=t['info'])}",
+        f"  {_vim_hi('String', fg=t['ok'])}",
+        f"  {_vim_hi('Character', fg=t['ok'])}",
+        f"  {_vim_hi('Number', fg=t['link'])}",
+        f"  {_vim_hi('Boolean', fg=t['info'])}",
+        f"  {_vim_hi('Float', fg=t['link'])}",
+        f"  {_vim_hi('Identifier', fg=t['accent'])}",
+        f"  {_vim_hi('Function', fg=t['warn'])}",
+        f"  {_vim_hi('Statement', fg=t['link.visited'])}",
+        f"  {_vim_hi('Conditional', fg=t['link.visited'])}",
+        f"  {_vim_hi('Repeat', fg=t['link.visited'])}",
+        f"  {_vim_hi('Keyword', fg=t['link.visited'])}",
+        f"  {_vim_hi('Operator', fg=t['fg'])}",
+        f"  {_vim_hi('Exception', fg=t['err'])}",
+        f"  {_vim_hi('PreProc', fg=t['warn'])}",
+        f"  {_vim_hi('Include', fg=t['warn'])}",
+        f"  {_vim_hi('Define', fg=t['warn'])}",
+        f"  {_vim_hi('Macro', fg=t['warn'])}",
+        f"  {_vim_hi('Type', fg=t['info'])}",
+        f"  {_vim_hi('StorageClass', fg=t['info'])}",
+        f"  {_vim_hi('Structure', fg=t['info'])}",
+        f"  {_vim_hi('Special', fg=t['accent'])}",
+        f"  {_vim_hi('Delimiter', fg=t['fg.muted'])}",
+        f"  {_vim_hi('Error', fg=on_err, bg=t['err'])}",
+        "",
+        '  " Diff, spell, diagnostics & ALE',
+        f"  {_vim_hi('DiffAdd', fg=on_ok, bg=t['ok'])}",
+        f"  {_vim_hi('DiffChange', fg=on_info, bg=t['info'])}",
+        f"  {_vim_hi('DiffDelete', fg=on_err, bg=t['err'])}",
+        f"  {_vim_hi('DiffText', fg=on_warn, bg=t['warn'], attr='bold')}",
+        f"  {_vim_hi('SpellBad', fg=t['err'], attr='undercurl')}",
+        f"  {_vim_hi('SpellCap', fg=t['warn'], attr='undercurl')}",
+        f"  {_vim_hi('SpellRare', fg=t['info'], attr='undercurl')}",
+        f"  {_vim_hi('SpellLocal', fg=t['link'], attr='undercurl')}",
+        f"  {_vim_hi('DiagnosticError', fg=t['err'])}",
+        f"  {_vim_hi('DiagnosticWarn', fg=t['warn'])}",
+        f"  {_vim_hi('DiagnosticInfo', fg=t['info'])}",
+        f"  {_vim_hi('DiagnosticHint', fg=t['link'])}",
+        f"  {_vim_hi('ALEErrorSign', fg=t['err'], bg=t['bg.alt'], attr='bold')}",
+        f"  {_vim_hi('ALEWarningSign', fg=t['warn'], bg=t['bg.alt'], attr='bold')}",
+        "",
+        '  " Built-in :terminal ANSI palette',
+    ]
+    for idx, hx in enumerate(ansi):
+        out.append(f"  let g:terminal_color_{idx} = '{hx}'")
+    return out
+
+
+def render_vim_colorscheme(theme: SemanticTheme, *, polarity: str | None = None) -> str:
+    """Render a dual-polarity Vim colorscheme with truecolor and xterm-256 fallback."""
+    slug = theme.id.replace("-", "_")
+    pol_note = polarity or "dual"
+    lines = [
+        f'" Generated by chauvet-tk export desktop ({theme.id} / {pol_note})',
+        f'" Theme: {theme.name} v{theme.version}',
+        "",
+        "hi clear",
+        'if exists("syntax_on")',
+        "  syntax reset",
+        "endif",
+        "",
+    ]
+    if polarity is not None:
+        theme.palette(polarity)
+        lines.append(f"set background={polarity}")
+        lines.append("")
+    lines.extend([
+        f'let g:colors_name = "{slug}"',
+        "",
+        "if !exists('$VIM_THEME_BG') || empty($VIM_THEME_BG)",
+        "  let s:bg_enabled = 1",
+        "else",
+        "  let s:bg_enabled = ($VIM_THEME_BG !=# '0')",
+        "endif",
+        "",
+        "if &background ==# 'light'",
+    ])
+    lines.extend(_vim_palette_block(theme, "light"))
+    lines.append("else")
+    lines.extend(_vim_palette_block(theme, "dark"))
+    lines.append("endif")
+    lines.extend(["", '" ex:ft=vim:'])
+    return "\n".join(lines) + "\n"
+
+
+def _airline_tuple(fg: str, bg: str) -> str:
+    cterm_fg = rgb24_to_xterm256(_hex_rgb(fg))
+    cterm_bg = rgb24_to_xterm256(_hex_rgb(bg))
+    return f"[ '{fg}', '{bg}', {cterm_fg}, {cterm_bg} ]"
+
+
+def _airline_block(theme: SemanticTheme, pol: str) -> list[str]:
+    pal = theme.palette(pol)
+    t = pal.tokens
+    on_accent = best_text_color(pal.rgb("accent"))
+    on_link = best_text_color(pal.rgb("link"))
+    on_warn = best_text_color(pal.rgb("warn"))
+    on_err = best_text_color(pal.rgb("err"))
+    return [
+        f"  let s:N1 = {_airline_tuple(on_accent, t['accent'])}",
+        f"  let s:N2 = {_airline_tuple(t['fg'], t['panel'])}",
+        f"  let s:N3 = {_airline_tuple(t['fg'], t['bg'])}",
+        f"  let s:I1 = {_airline_tuple(on_link, t['link'])}",
+        f"  let s:I2 = {_airline_tuple(t['fg'], t['panel'])}",
+        f"  let s:I3 = {_airline_tuple(t['fg'], t['bg'])}",
+        f"  let s:V1 = {_airline_tuple(on_warn, t['warn'])}",
+        f"  let s:V2 = {_airline_tuple(t['fg'], t['panel'])}",
+        f"  let s:V3 = {_airline_tuple(t['fg'], t['bg'])}",
+        f"  let s:R1 = {_airline_tuple(on_err, t['err'])}",
+        f"  let s:R2 = {_airline_tuple(t['fg'], t['panel'])}",
+        f"  let s:R3 = {_airline_tuple(t['fg'], t['bg'])}",
+        f"  let s:IA = {_airline_tuple(t['fg.muted'], t['bg.alt'])}",
+        f"  let s:WA = {_airline_tuple(on_warn, t['warn'])}",
+        f"  let s:ER = {_airline_tuple(on_err, t['err'])}",
+        f"  let s:TS = {_airline_tuple(on_accent, t['accent'])}",
+    ]
+
+
+def render_vim_airline(theme: SemanticTheme, *, polarity: str | None = None) -> str:
+    """Render a dual-polarity vim-airline theme with truecolor and xterm-256 tuples."""
+    slug = theme.id.replace("-", "_")
+    pol_note = polarity or "dual"
+    pal_var = f"g:airline#themes#{slug}#palette"
+    lines = [
+        f'" Generated by chauvet-tk export desktop ({theme.id} / {pol_note})',
+        f'" Theme: {theme.name} v{theme.version}',
+        "",
+    ]
+    if polarity is not None:
+        theme.palette(polarity)
+        lines.append(f"set background={polarity}")
+        lines.append("")
+    lines.append("if &background ==# 'light'")
+    lines.extend(_airline_block(theme, "light"))
+    lines.append("else")
+    lines.extend(_airline_block(theme, "dark"))
+    lines.extend([
+        "endif",
+        "",
+        f"let {pal_var} = {{}}",
+        f"let {pal_var}.normal = airline#themes#generate_color_map(s:N1, s:N2, s:N3)",
+        f"let {pal_var}.insert = airline#themes#generate_color_map(s:I1, s:I2, s:I3)",
+        f"let {pal_var}.insert_replace = {{",
+        "      \\ 'airline_a': [ s:R1[0], s:I1[1], s:R1[2], s:R1[3], '' ],",
+        "      \\ 'airline_z': [ s:R1[0], s:I1[1], s:R1[2], s:R1[3], '' ],",
+        "      \\ }",
+        f"let {pal_var}.visual = airline#themes#generate_color_map(s:V1, s:V2, s:V3)",
+        f"let {pal_var}.replace = airline#themes#generate_color_map(s:R1, s:R2, s:R3)",
+        f"let {pal_var}.inactive = airline#themes#generate_color_map(s:IA, s:IA, s:IA)",
+        f"let {pal_var}.accents = {{",
+        "      \\ 'red': [ s:ER[1], '', s:ER[3], '' ],",
+        "      \\ }",
+        f"let {pal_var}.tabline = {{",
+        "      \\ 'airline_tab':     s:N2,",
+        "      \\ 'airline_tabsel':  s:TS,",
+        "      \\ 'airline_tabtype': s:V1,",
+        "      \\ 'airline_tabfill': s:IA,",
+        "      \\ 'airline_tabmod':  s:WA,",
+        "      \\ }",
+        f"let {pal_var}.normal.airline_warning = s:WA",
+        f"let {pal_var}.normal.airline_error = s:ER",
+        "",
+        '" ex:ft=vim:',
+    ])
+    return "\n".join(lines) + "\n"
+
+
 def export_desktop_bundle(
     theme: SemanticTheme,
     out_dir: Path,
     *,
     polarity: str | None = None,
 ) -> list[Path]:
-    """Write all 9 coordinated desktop config files for a theme into out_dir."""
+    """Write all 11 coordinated desktop config files for a theme into out_dir."""
     pol = polarity or theme.default_polarity
     pal = theme.palette(pol)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -566,6 +844,8 @@ def export_desktop_bundle(
         ("conky-colors.lua", render_conky_lua(theme, polarity=pol)),
         ("colors.sh", render_shell_colors(theme, polarity=pol)),
         ("rofi-colors.rasi", render_rofi_rasi(theme, polarity=pol)),
+        ("vim-colors.vim", render_vim_colorscheme(theme, polarity=pol)),
+        ("vim-airline.vim", render_vim_airline(theme, polarity=pol)),
     ]
 
     written: list[Path] = []
@@ -612,6 +892,10 @@ def render_desktop_target(
         return render_shell_colors(theme, polarity=polarity)
     if target == "rofi":
         return render_rofi_rasi(theme, polarity=polarity)
+    if target == "vim":
+        return render_vim_colorscheme(theme, polarity=polarity)
+    if target == "vim-airline":
+        return render_vim_airline(theme, polarity=polarity)
     raise ThemeError(
         f"unknown desktop target {target!r} (known: {', '.join(DESKTOP_TARGETS)})"
     )

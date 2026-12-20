@@ -1,3 +1,4 @@
+from .color import rgb24_to_xterm256
 from .desktop import (
     DESKTOP_TARGETS,
     export_desktop_bundle,
@@ -9,6 +10,8 @@ from .desktop import (
     render_rofi_rasi,
     render_shell_colors,
     render_tmux_colors,
+    render_vim_airline,
+    render_vim_colorscheme,
     render_xresources_theme,
 )
 from .export import (
@@ -37,6 +40,8 @@ from .wallpaper import (
     render_wallpaper_svg,
 )
 
+__version__ = "0.1.0"
+
 __all__ = [
     "DEFAULT_WALLPAPER_SIZE",
     "DESKTOP_TARGETS",
@@ -50,6 +55,7 @@ __all__ = [
     "SwatchError",
     "SwatchSet",
     "ThemeError",
+    "__version__",
     "build_oklch_lut",
     "derive_realm_accents",
     "dump_swatch_set",
@@ -68,8 +74,11 @@ __all__ = [
     "render_rofi_rasi",
     "render_shell_colors",
     "render_tmux_colors",
+    "render_vim_airline",
+    "render_vim_colorscheme",
     "render_wallpaper_svg",
     "render_web_manifest_json",
     "render_xresources_theme",
+    "rgb24_to_xterm256",
     "validate_theme",
 ]

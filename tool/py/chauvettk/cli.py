@@ -5,9 +5,11 @@ import argparse
 import json
 import logging
 import re
+import subprocess
 import sys
 from pathlib import Path
 
+from . import __version__
 from .audit import (
     audit_swatch_set,
     build_ramp_swatch_set,
@@ -41,7 +43,6 @@ from .wallpaper import (
 )
 
 __appname__ = "chauvet-tk"
-__version__ = "0.0.0-dev"
 __description__ = "Chauvet color theme toolkit"
 __usage_epilog__ = (
     "JSON is a machine copy. Edit rgb.txt or a Chauvet .rgb.tsv file."
@@ -50,15 +51,41 @@ __usage_epilog__ = (
 _HEX_SEED_RE = re.compile(r"^#?[0-9A-Fa-f]{6}$")
 
 
+def _format_version() -> str:
+    if "dev" in __version__:
+        repo_root = Path(__file__).resolve().parents[3]
+        if (repo_root / ".git").exists() and (repo_root / "pyproject.toml").exists():
+            try:
+                proc = subprocess.run(
+                    ["git", "-C", str(repo_root), "describe", "--tags", "--dirty", "--always"],
+                    capture_output=True,
+                    text=True,
+                    check=True,
+                )
+                desc = proc.stdout.strip()
+                if desc:
+                    return f"{__appname__} {__version__} ({desc})"
+            except (OSError, subprocess.SubprocessError):
+                pass
+    return f"{__appname__} {__version__}"
+
+
+class _VersionAction(argparse.Action):
+    def __init__(self, option_strings, dest=argparse.SUPPRESS, default=argparse.SUPPRESS, help="show program's version number and exit"):
+        super().__init__(option_strings=option_strings, dest=dest, default=default, nargs=0, help=help)
+
+    def __call__(self, parser, namespace, values, option_string=None):
+        sys.stdout.write(_format_version() + "\n")
+        parser.exit()
+
+
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         prog=__appname__,
         description=__description__,
         epilog=__usage_epilog__,
     )
-    parser.add_argument(
-        "-V", "--version", action="version", version="%(prog)s " + __version__,
-    )
+    parser.add_argument("-V", "--version", action=_VersionAction)
     parser.add_argument(
         "-q", "--quiet", action="store_true",
         help="set output threshold warning and above",
@@ -178,7 +205,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
 
     e_desk = export_sub.add_parser(
         "desktop",
-        help="generate desktop configs (Xresources, i3wm, dmenu, tmux, pywal, conky, shell, rofi)",
+        help="generate desktop configs (Xresources, i3wm, dmenu, tmux, pywal, conky, shell, rofi, vim)",
     )
     e_desk.add_argument("file", help="path to theme-*.srgb.yaml")
     e_desk.add_argument(

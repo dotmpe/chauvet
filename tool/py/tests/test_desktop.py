@@ -10,6 +10,7 @@ from pathlib import Path
 
 import pytest
 from chauvettk.cli import main
+from chauvettk.color import rgb24_to_xterm256
 from chauvettk.desktop import (
     export_desktop_bundle,
     export_desktop_dual_bundle,
@@ -20,6 +21,8 @@ from chauvettk.desktop import (
     render_rofi_rasi,
     render_shell_colors,
     render_tmux_colors,
+    render_vim_airline,
+    render_vim_colorscheme,
     render_xresources_theme,
 )
 from chauvettk.theme import load_theme
@@ -52,10 +55,13 @@ def test_desktop_renderers_deterministic_and_valid(path: Path, tmp_path: Path):
         "i3-nice-gui.title.background:",
         "XMenu.activeBackground:",
         "XOsview*background:",
+        "XOsview*meterLabelColor:",
+        "XOsview*cpuUserColor:",
         "xosview*background:",
         "xosview*foreground:",
         "xosview*meterLabelColor:",
         "dmenu.selbackground:",
+        "XClock*hourColor:",
         "xclock*hourColor:",
         "oclock*jewel:",
         "xload*foreground:",
@@ -63,6 +69,13 @@ def test_desktop_renderers_deterministic_and_valid(path: Path, tmp_path: Path):
         "oneko*foreground:",
     ):
         assert marker in xres1
+    assert "blboron" not in xres1
+    assert "xclock/bl/" not in xres1
+    assert "XLogo/BL*" not in xres1
+    assert "XLogo*foreground:" in xres1
+    default_tokens = theme.palette(theme.default_polarity).tokens
+    assert f"oclock*jewel: {default_tokens['link']}" in xres1
+    assert f"oclock*hour: {default_tokens['warn']}" in xres1
 
     i3_cfg = render_i3_colors(theme)
     assert i3_cfg == render_i3_colors(theme)
@@ -91,8 +104,36 @@ def test_desktop_renderers_deterministic_and_valid(path: Path, tmp_path: Path):
 
     tmux_cfg = render_tmux_colors(theme)
     assert tmux_cfg == render_tmux_colors(theme)
-    assert "status-style" in tmux_cfg
-    assert "window-status-current-style" in tmux_cfg
+    for marker in (
+        "@chauvet_accent",
+        "@chauvet_on_accent",
+        "@c_ok",
+        "@c_bg",
+        "status-style",
+        "mode-style",
+        "display-panes-active-colour",
+        "window-status-current-style",
+    ):
+        assert marker in tmux_cfg
+
+    vim_dual = render_vim_colorscheme(theme)
+    assert vim_dual == render_vim_colorscheme(theme)
+    assert "if &background ==# 'light'" in vim_dual
+    assert "set background=" not in vim_dual
+    assert "guifg=#" in vim_dual and "ctermfg=" in vim_dual
+    assert "$VIM_THEME_BG" in vim_dual
+    assert "g:terminal_color_0" in vim_dual
+    vim_dark = render_vim_colorscheme(theme, polarity="dark")
+    assert "set background=dark" in vim_dark
+
+    airline_cfg = render_vim_airline(theme)
+    assert airline_cfg == render_vim_airline(theme)
+    slug = theme.id.replace("-", "_")
+    assert f"g:airline#themes#{slug}#palette" in airline_cfg
+    assert "if &background ==# 'light'" in airline_cfg
+    assert "airline#themes#generate_color_map(" in airline_cfg
+    airline_light = render_vim_airline(theme, polarity="light")
+    assert "set background=light" in airline_light
 
     wal_raw = render_pywal_json(theme)
     assert wal_raw == render_pywal_json(theme)
@@ -169,6 +210,8 @@ def test_export_desktop_bundle_and_cli(tmp_path: Path, capsys):
         "conky-colors.lua",
         "colors.sh",
         "rofi-colors.rasi",
+        "vim-colors.vim",
+        "vim-airline.vim",
     ]
     for path in written:
         assert path.is_file()
@@ -182,6 +225,8 @@ def test_export_desktop_bundle_and_cli(tmp_path: Path, capsys):
     assert (cli_dir / "conky-colors.lua").is_file()
     assert (cli_dir / "colors.sh").is_file()
     assert (cli_dir / "rofi-colors.rasi").is_file()
+    assert (cli_dir / "vim-colors.vim").is_file()
+    assert (cli_dir / "vim-airline.vim").is_file()
 
     main(["export", "desktop", str(boron_path), "--target", "dmenu", "--polarity", "light"])
     dmenu_out = capsys.readouterr().out
@@ -206,6 +251,25 @@ def test_export_desktop_bundle_and_cli(tmp_path: Path, capsys):
     rofi_out = capsys.readouterr().out
     assert "c-accent:        #4FD5A9;" in rofi_out
 
+    main(["export", "desktop", str(boron_path), "--target", "vim", "--polarity", "dark"])
+    vim_out = capsys.readouterr().out
+    assert 'let g:colors_name = "bl_boron"' in vim_out
+    assert "set background=dark" in vim_out
+
+    main(["export", "desktop", str(boron_path), "--target", "vim-airline", "--polarity", "light"])
+    air_out = capsys.readouterr().out
+    assert "g:airline#themes#bl_boron#palette" in air_out
+    assert "set background=light" in air_out
+
+
+def test_rgb24_to_xterm256():
+    assert rgb24_to_xterm256((0, 0, 0)) == 16
+    assert rgb24_to_xterm256((255, 255, 255)) == 231
+    assert rgb24_to_xterm256((255, 135, 0)) in range(16, 256)
+    for val in range(0, 256, 17):
+        idx = rgb24_to_xterm256((val, 255 - val, val // 2))
+        assert 16 <= idx <= 255
+
 
 def test_export_desktop_dual_bundle_and_cli(tmp_path: Path, capsys):
     chauvet_path = ROOT / "src" / "yrgb" / "theme-Chauvet.srgb.yaml"
@@ -213,7 +277,7 @@ def test_export_desktop_dual_bundle_and_cli(tmp_path: Path, capsys):
 
     chauvet_dir = tmp_path / "chauvet"
     written = export_desktop_dual_bundle(load_theme(chauvet_path), chauvet_dir)
-    assert len(written) == 19
+    assert len(written) == 23
     assert (chauvet_dir / "default").readlink() == Path("dark")
     assert "(chauvet / dark)" in (chauvet_dir / "dark" / "Xresources.theme").read_text(encoding="utf-8")
     assert "(chauvet / light)" in (chauvet_dir / "light" / "Xresources.theme").read_text(encoding="utf-8")
@@ -228,6 +292,8 @@ def test_export_desktop_dual_bundle_and_cli(tmp_path: Path, capsys):
             "conky-colors.lua",
             "colors.sh",
             "rofi-colors.rasi",
+            "vim-colors.vim",
+            "vim-airline.vim",
         ):
             assert (chauvet_dir / pol / fname).is_file()
 

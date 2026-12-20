@@ -281,3 +281,39 @@ def oklch_ramp(
         rgb = oklch_to_rgb24(lv, target_c, seed.h)
         out.append((rgb, rgb24_to_oklch(rgb)))
     return out
+
+
+_XTERM_CUBE_LEVELS: tuple[int, ...] = (0, 95, 135, 175, 215, 255)
+
+
+def _build_xterm256_oklab() -> tuple[tuple[int, Oklab], ...]:
+    table: list[tuple[int, Oklab]] = []
+    for r_i, r in enumerate(_XTERM_CUBE_LEVELS):
+        for g_i, g in enumerate(_XTERM_CUBE_LEVELS):
+            for b_i, b in enumerate(_XTERM_CUBE_LEVELS):
+                idx = 16 + 36 * r_i + 6 * g_i + b_i
+                table.append((idx, rgb24_to_oklab((r, g, b))))
+    for step in range(24):
+        idx = 232 + step
+        v = 8 + 10 * step
+        table.append((idx, rgb24_to_oklab((v, v, v))))
+    return tuple(table)
+
+
+_XTERM256_OKLAB: tuple[tuple[int, Oklab], ...] = _build_xterm256_oklab()
+
+
+def rgb24_to_xterm256(rgb24: tuple[int, int, int]) -> int:
+    """Map an 8-bit sRGB tuple to the nearest xterm-256 index (16..255) in OKLab."""
+    target = rgb24_to_oklab(rgb24)
+    best_idx = 16
+    best_dist = float("inf")
+    for idx, lab in _XTERM256_OKLAB:
+        dl = target.l - lab.l
+        da = target.a - lab.a
+        db = target.b - lab.b
+        dist = dl * dl + da * da + db * db
+        if dist < best_dist:
+            best_dist = dist
+            best_idx = idx
+    return best_idx
